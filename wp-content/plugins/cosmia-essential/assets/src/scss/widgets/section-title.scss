@@ -1,0 +1,44 @@
+@use "./utilities" as *;
+
+.sec_sub {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 5px;
+	background-color: var(--tjn-color-theme-primary);
+	font-weight: var(--tjn-fw-sbold);
+	font-size: 16px;
+	line-height: 1.2;
+	color: var(--tjn-color-theme-secondary);
+	padding: 9px 20px;
+}
+.sec_title {
+	font-weight: var(--tjn-fw-bold);
+	font-size: 50px;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	margin: 0;
+
+	.highlight,
+	span {
+		color: var(--tjn-color-theme-primary);
+	}
+
+	@media #{$md} {
+		font-size: 45px;
+	}
+	@media #{$sm} {
+		font-size: 38px;
+	}
+	@media #{$xs} {
+		font-size: 32px;
+	}
+}
+.section_heading {
+	.sec_sub {
+		margin-bottom: 15px;
+	}
+	.sec_desc {
+		margin-top: 20px;
+	}
+}

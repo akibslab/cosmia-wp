@@ -1,0 +1,50 @@
+# WordPress Plugin
+*.log
+.DS_Store
+Thumbs.db
+
+# Dependencies
+/node_modules
+/vendor
+/composer.lock
+/yarn.lock
+
+# Build outputs (generated - ignore)
+/assets/temp/*
+
+# .map files
+*.map
+
+# Keep images
+!/assets/images/
+
+# Keep fonts (they have fixed names now)
+!/assets/fonts/
+
+# Keep source directories
+!assets/src/
+
+# IDE
+# /.vscode
+/.idea
+*.swp
+*.swo
+
+# Ignore all zip files
+*.zip
+
+# Allow zip files inside /demo-data/
+!/demo-data/*.zip
+
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS files
+*.orig
+*.bak
+
+# Debug
+debug.log

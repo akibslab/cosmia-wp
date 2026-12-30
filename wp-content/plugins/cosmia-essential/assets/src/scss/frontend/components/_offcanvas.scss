@@ -1,0 +1,246 @@
+@use "../utilities" as *;
+/**----------------------------------------
+START: Offcanvas CSS
+----------------------------------------*/
+.tjn {
+	&_default_offcanvas {
+		position: fixed;
+		top: 0;
+		right: 0;
+		width: 507px;
+		height: 100%;
+		transition-duration: 0.5s;
+		z-index: 999;
+		scrollbar-width: none;
+		overflow-y: scroll;
+		@include transition(all 0.8s cubic-bezier(0.9, 0.03, 0, 0.96) 0.3s);
+		@include transform(translateX(110%));
+
+		&.opened {
+			@include transition(all 0.8s cubic-bezier(0.9, 0.03, 0, 0.96) 0.3s);
+			@include transform(translateX(0));
+		}
+
+		&_overlay {
+			position: fixed;
+			height: 100%;
+			width: 100%;
+			top: 0;
+			z-index: 998;
+			left: 0;
+			backdrop-filter: blur(10px);
+			@include transition(all 0.5s ease-in 0.7s);
+			@include transform(translateX(110%));
+
+			&.opened {
+				transform: translateX(0);
+				transition: all 0.3s ease-out 0.1s;
+			}
+		}
+
+		.offcanvas {
+			&_bg {
+				background-color: var(--tjn-color-common-white);
+				background-repeat: no-repeat;
+				background-size: cover;
+				background-position: center;
+				height: 100%;
+				width: 100%;
+				position: absolute;
+				top: 0;
+				left: 0;
+				z-index: -1;
+			}
+			&_wrapper {
+				padding: 45px 50px;
+				height: 100%;
+				overflow-y: auto;
+				scrollbar-width: none;
+			}
+
+			&_top {
+				border-bottom: 1px solid var(--tjn-color-border-1);
+				padding-bottom: 31px;
+			}
+
+			&_logo {
+				display: inline-flex;
+				max-width: 120px;
+				width: 100%;
+			}
+			&_site_title {
+				font-size: 32px;
+				line-height: 1;
+				font-weight: var(--tjn-fw-sbold);
+				color: var(--tjn-color-theme-secondary);
+			}
+
+			&_close {
+				display: inline-flex;
+				gap: 10px;
+				align-items: center;
+				background-color: transparent;
+				border: none;
+				font-family: var(--tjn-ff-heading);
+				font-weight: var(--tjn-fw-sbold);
+				font-size: 16px;
+				line-height: 1.2;
+				color: var(--tjn-color-heading-primary);
+
+				.icon {
+					display: inline-flex;
+					font-size: 25px;
+					line-height: 1;
+
+					i,
+					svg {
+						display: inline-flex;
+						line-height: 1;
+					}
+					svg {
+						max-width: 25px;
+						height: auto;
+					}
+				}
+			}
+
+			&_button {
+				margin-top: 46px;
+			}
+		}
+
+		@media #{$md, $sm} {
+			max-width: 450px;
+
+			.offcanvas {
+				&_wrapper {
+					padding: 45px 50px;
+				}
+			}
+		}
+		@media #{$xs} {
+			max-width: 350px;
+
+			.offcanvas {
+				&_wrapper {
+					padding: 30px 15px 60px 15px;
+				}
+				&_menu {
+					margin-top: 36px;
+				}
+			}
+		}
+	}
+
+	&_default_offcanvas_menu {
+		position: relative;
+		overflow: hidden;
+		margin-top: 45px;
+		margin-bottom: 80px;
+
+		.main-menu_list,
+		ul {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+			overflow: hidden;
+
+			> li {
+				position: relative;
+
+				&:not(:last-child) {
+					margin-bottom: 17px;
+				}
+
+				&.has-dropdown,
+				&.menu-item-has-children {
+					a {
+						button {
+							position: absolute;
+							top: 0;
+							inset-inline-start: 0;
+							width: 100%;
+							height: 100%;
+							border: none;
+							padding: 0;
+							background-color: transparent;
+							display: flex;
+							align-items: center;
+							justify-content: end;
+							text-align: right;
+							font-size: 80%;
+							line-height: 1;
+							color: inherit;
+
+							i {
+								transition: transform 0.4s;
+							}
+						}
+
+						&.expanded {
+							button {
+								i {
+									transform: rotate(180deg);
+								}
+							}
+						}
+					}
+				}
+
+				> a {
+					display: block;
+					position: relative;
+					color: var(--tjn-color-heading-primary);
+					width: 100%;
+					font-family: var(--tjn-ff-heading);
+					font-weight: var(--tjn-fw-sbold);
+					font-size: 24px;
+					line-height: 1.2;
+					text-transform: uppercase;
+					padding: 0;
+					border: none;
+					@include transition(all 0.4s ease-in-out 0s);
+
+					&.expanded {
+						color: var(--tjn-color-heading-primary);
+					}
+				}
+
+				ul.sub-menu {
+					list-style: none;
+					padding: 0;
+					margin: 0;
+					display: none;
+
+					> li {
+						padding-left: 15px;
+						position: relative;
+						margin-top: 5px;
+						margin-bottom: 0;
+
+						> a {
+							position: relative;
+							display: block;
+							width: 100%;
+							font-family: var(--tjn-ff-heading);
+							font-weight: var(--tjn-fw-sbold);
+							font-size: 18px;
+							line-height: 1.6;
+							opacity: 1;
+							letter-spacing: 0;
+							padding: 0;
+							text-transform: inherit;
+							color: var(--tjn-color-heading-primary);
+							border: none;
+
+							&.expanded {
+								color: var(--tjn-color-heading-primary);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+/* !END: Offcanvas CSS */

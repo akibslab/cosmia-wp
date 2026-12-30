@@ -1,0 +1,24 @@
+$colors: (
+	common: (
+		white: #ffffff,
+		black: #000000,
+	),
+	heading: (
+		primary: #263545,
+	),
+	text: (
+		body: #505050,
+		white: #c7c9d4,
+		placeholder: rgba(126, 126, 122, 0.8),
+	),
+	theme: (
+		primary: #2bb673,
+		secondary: #231f20,
+		bg-primary: #231f20,
+		bg-secondary: #f8f8f8,
+	),
+	border: (
+		1: rgba(255, 255, 255, 0.1),
+		2: #e8e8e8,
+	),
+);

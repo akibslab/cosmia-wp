@@ -1,0 +1,45 @@
+@use "../utilities" as *;
+
+/**----------------------------------------
+START: Pagination CSS
+----------------------------------------*/
+.tjn {
+	&_pagination {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 15px;
+
+		.page-numbers {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			line-height: 1;
+			width: 50px;
+			height: 50px;
+			border: 1px solid var(--tjn-color-border-1);
+			background-color: var(--tjn-color-theme-bg-secondary);
+			border-radius: 10px;
+			font-size: 16px;
+			line-height: 1;
+			font-weight: var(--tjn-fw-sbold);
+			color: var(--tjn-color-heading-primary);
+			@include transition(0.4s);
+
+			&.current {
+				background-color: var(--tjn-color-theme-primary);
+				border-color: var(--tjn-color-theme-primary);
+				color: var(--tjn-color-common-white);
+			}
+		}
+		a.page-numbers {
+			&:hover {
+				background-color: var(--tjn-color-theme-primary);
+				border-color: var(--tjn-color-theme-primary);
+				color: var(--tjn-color-common-white);
+			}
+		}
+	}
+}
+/* !END: Pagination CSS */

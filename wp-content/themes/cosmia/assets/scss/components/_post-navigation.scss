@@ -1,0 +1,91 @@
+@use "../utilities" as *;
+
+/**----------------------------------------
+START: Post Navigation CSS
+----------------------------------------*/
+.tjn {
+	&_post_navigation {
+		width: 100%;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 20px;
+		background-color: var(--tjn-color-theme-bg-secondary);
+		border: 1px solid var(--tjn-color-border-2);
+		border-radius: 10px;
+		padding: 10px;
+
+		.navigation {
+			padding: 10px;
+			background-color: var(--tjn-color-common-white);
+			border-radius: 10px;
+			display: inline-flex;
+			align-items: center;
+			gap: 20px;
+			font-family: var(--tjn-ff-heading);
+			font-weight: var(--tjn-fw-sbold);
+			font-size: 20px;
+			line-height: 1.2;
+			color: var(--tjn-color-heading-primary);
+			min-width: 240px;
+
+			&.next {
+				justify-content: flex-end;
+				margin-left: auto;
+			}
+
+			&_icon {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 80px;
+				height: 50px;
+				border-radius: 100px;
+				background-color: var(--tjn-color-theme-secondary);
+				color: var(--tjn-color-common-white);
+				font-size: 20px;
+				line-height: 1;
+				@include transition(0.4s);
+
+				i,
+				svg {
+					display: inline-flex;
+					line-height: 1;
+				}
+				svg {
+					max-width: 20px;
+					height: auto;
+				}
+			}
+
+			&:hover {
+				.navigation_icon {
+					background-color: var(--tjn-color-theme-primary);
+					color: var(--tjn-color-common-white);
+				}
+			}
+		}
+
+		@media #{$sm} {
+			.navigation {
+				min-width: 200px;
+				font-size: 18px;
+			}
+		}
+		@media #{$xs} {
+			gap: 10px;
+
+			.navigation {
+				min-width: 150px;
+				gap: 15px;
+				font-size: 16px;
+
+				&_icon {
+					width: 60px;
+					height: 40px;
+				}
+			}
+		}
+	}
+}
+/* !END: Post Navigation CSS */

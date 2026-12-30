@@ -1,0 +1,67 @@
+.elementor-panel {
+	.elementor-element {
+		.icon {
+			.tjn-icon {
+				&::after {
+					content: "";
+					position: absolute;
+					top: 6px;
+					right: 6px;
+					width: 18px;
+					height: 18px;
+					background-image: url(../../images/editor/tjni.svg);
+					background-position: center center;
+					background-size: cover;
+					filter: grayscale(0);
+					transition: 0.3s;
+				}
+			}
+		}
+
+		&:hover {
+			.icon {
+				.tjn-icon {
+					&::after {
+						filter: grayscale(0);
+						opacity: 1;
+						transform: scale(1.2);
+					}
+				}
+			}
+		}
+	}
+
+	:is(.elementor-panel-menu-item)[class*="elementor-panel-menu-item-tjn-"] {
+		position: relative;
+
+		&::after {
+			content: "";
+			display: inline-block;
+			vertical-align: middle;
+			width: 16px;
+			height: 16px;
+			background-image: url(../../images/editor/tjni.svg);
+			background-position: center center;
+			background-size: cover;
+			position: absolute;
+			top: 50%;
+			inset-inline-end: 1em;
+			transform: translateY(-50%);
+		}
+	}
+}
+
+.tjni-logo {
+	&::after {
+		content: "";
+		display: inline-block;
+		vertical-align: middle;
+		width: 20px;
+		height: 20px;
+		background-image: url(../../images/editor/tjni.svg);
+		background-position: center center;
+		background-size: contain;
+		margin-top: -4px;
+		margin-right: 2px;
+	}
+}

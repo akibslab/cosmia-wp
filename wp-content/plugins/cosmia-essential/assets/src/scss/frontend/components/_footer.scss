@@ -1,0 +1,202 @@
+@use "../utilities" as *;
+
+/**----------------------------------------
+START: Theme Footer CSS
+----------------------------------------*/
+.tjn {
+	&-footer {
+		position: relative;
+		background-color: var(--tjn-color-theme-secondary);
+		background-size: cover;
+		background-repeat: no-repeat;
+		background-position: center;
+		z-index: 2;
+
+		.footer_widgets {
+			border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+			padding-top: 50px;
+
+			&_wrap {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: start;
+				gap: 24px;
+
+				.footer_info_widget {
+					max-width: 424px;
+					width: 100%;
+					margin-bottom: 40px;
+				}
+				.footer_contact_info {
+					max-width: 262px;
+					width: 100%;
+				}
+				.footer_widgets_inner {
+					flex: 1;
+					align-self: stretch;
+					display: flex;
+					flex-wrap: wrap;
+					column-gap: 24px;
+					row-gap: 50px;
+					justify-content: space-between;
+					align-items: start;
+					border-style: solid;
+					border-color: rgba(255, 255, 255, 0.4);
+					border-width: 1px 0 0 1px;
+					border-radius: 10px 0 0 0;
+					padding: 60px 0 70px 60px;
+				}
+			}
+
+			@media #{$xl} {
+				&_wrap {
+					.footer_info_widget {
+						max-width: 375px;
+					}
+				}
+			}
+			@media #{$lg} {
+				&_wrap {
+					.footer_widgets_inner {
+						padding: 40px 25px 60px 40px;
+					}
+				}
+			}
+			@media #{$md} {
+				&_wrap {
+					.footer_widgets_inner {
+						flex: 100%;
+						padding: 40px 25px 60px 40px;
+					}
+					.footer_info_widget {
+						max-width: 100%;
+						margin-bottom: 20px;
+					}
+				}
+			}
+			@media #{$sm, $xs} {
+				&_wrap {
+					.footer_info_widget {
+						max-width: 100%;
+						margin-bottom: 20px;
+					}
+					.footer_widgets_inner {
+						flex: 100%;
+						padding: 40px 25px 60px 40px;
+					}
+				}
+			}
+			@media #{$xs} {
+				&_wrap {
+					.footer_widgets_inner {
+						flex-direction: column;
+						align-items: flex-start;
+						padding: 30px 15px 60px 30px;
+					}
+				}
+			}
+		}
+		.footer_bottom {
+			padding: 33px 0;
+			background-color: rgba(255, 255, 255, 0.05);
+		}
+	}
+
+	&_footer_widget {
+		.wp-block-heading,
+		.wp-block-search__label,
+		.wp-block-categories__label,
+		.wp-block-archives__label,
+		.footer_title {
+			color: var(--tjn-color-common-white);
+			font-family: var(--tjn-ff-heading);
+			font-weight: var(--tjn-fw-bold);
+			font-size: 24px;
+			line-height: 1.2;
+			display: block;
+			margin-bottom: 30px;
+
+			@media #{$xs} {
+				font-size: 22px;
+			}
+		}
+
+		.wp-block-search__button {
+			color: var(--tjn-color-theme-secondary);
+		}
+
+		select,
+		.nice-select,
+		input[type="search"],
+		input[type="tel"],
+		input[type="text"],
+		input[type="email"],
+		input[type="url"],
+		input[type="password"],
+		input[type="number"],
+		input[type="date"],
+		input[type="datetime-local"],
+		input[type="month"],
+		input[type="week"],
+		input[type="time"],
+		textarea {
+			border-color: var(--tjn-color-border-2);
+		}
+	}
+
+	&_copyright_text {
+		display: inline-block;
+		font-weight: var(--tjn-fw-medium);
+		font-size: 16px;
+		line-height: 1.3;
+		color: var(--tjn-color-common-white);
+
+		p {
+			&:last-child {
+				margin: 0;
+			}
+		}
+
+		a {
+			font-weight: var(--tjn-fw-sbold);
+			&:hover {
+				color: var(--tjn-color-theme-primary);
+			}
+		}
+	}
+	&_footer_bottom_menu {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+
+		> li {
+			display: inline-flex;
+			line-height: 1.3;
+
+			> a {
+				display: flex;
+				gap: 10px;
+				font-weight: var(--tjn-fw-medium);
+				font-size: 16px;
+				line-height: inherit;
+				color: var(--tjn-color-common-white);
+
+				&:hover {
+					color: var(--tjn-color-theme-primary);
+				}
+			}
+			&:not(:last-child) {
+				> a {
+					&::after {
+						content: "/";
+						color: var(--tjn-color-common-white);
+					}
+				}
+			}
+		}
+	}
+}
+/* !END: Theme Footer CSS */

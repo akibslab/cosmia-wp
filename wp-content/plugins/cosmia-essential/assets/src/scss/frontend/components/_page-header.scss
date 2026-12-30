@@ -1,0 +1,171 @@
+@use "../utilities" as *;
+
+/**----------------------------------------
+START: Page Header CSS
+----------------------------------------*/
+.absolute-header {
+	.tjn {
+		&-page-header {
+			padding-top: 300px;
+
+			@media #{$xxl, $xl} {
+				padding-top: 280px;
+			}
+			@media #{$lg} {
+				padding-top: 260px;
+			}
+			@media #{$md} {
+				padding-top: 240px;
+			}
+			@media #{$sm, $xs} {
+				padding-top: 220px;
+			}
+		}
+	}
+}
+.tjn {
+	&-page-header {
+		position: relative;
+		z-index: 1;
+		padding-top: 200px;
+		padding-bottom: 200px;
+		background-color: var(--tjn-color-theme-bg-primary);
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset-inline-start: 0;
+			top: 0;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(6, 61, 47, 0.8);
+			z-index: -1;
+			pointer-events: none;
+		}
+
+		.left_shape {
+			position: absolute;
+			inset-inline-start: 0;
+			bottom: 0;
+			pointer-events: none;
+		}
+
+		@media #{$xxl, $xl} {
+			padding-top: 180px;
+			padding-bottom: 180px;
+		}
+		@media #{$lg} {
+			padding-top: 160px;
+			padding-bottom: 160px;
+
+			.left_shape {
+				max-width: 400px;
+			}
+		}
+		@media #{$md} {
+			padding-top: 140px;
+			padding-bottom: 140px;
+
+			.left_shape {
+				max-width: 300px;
+			}
+		}
+		@media #{$sm, $xs} {
+			padding-top: 120px;
+			padding-bottom: 120px;
+
+			.left_shape {
+				max-width: 250px;
+			}
+		}
+	}
+	&_page_header_content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+
+		.page_title {
+			font-weight: var(--tjn-fw-bold);
+			font-size: 90px;
+			line-height: 1.1;
+			color: var(--tjn-color-common-white);
+			margin: 0;
+		}
+
+		.tjn_breadcrumbs {
+			margin-top: 20px;
+		}
+
+		@media #{$xxl} {
+			.page_title {
+				font-size: 84px;
+			}
+		}
+		@media #{$xl} {
+			.page_title {
+				font-size: 70px;
+			}
+		}
+		@media #{$lg} {
+			.page_title {
+				font-size: 65px;
+			}
+		}
+		@media #{$md} {
+			.page_title {
+				font-size: 60px;
+			}
+		}
+		@media #{$sm} {
+			.page_title {
+				font-size: 55px;
+			}
+		}
+		@media #{$xs} {
+			.page_title {
+				font-size: 45px;
+			}
+			.tjn_breadcrumbs {
+				margin-top: 15px;
+			}
+		}
+	}
+	&_breadcrumbs {
+		display: inline-flex;
+		font-weight: var(--tjn-fw-bold);
+		font-size: 20px;
+		line-height: 1.1;
+		color: var(--tjn-color-common-white);
+		padding: 16px 30px;
+		background-color: rgba(255, 255, 255, 0.1);
+		backdrop-filter: blur(15px);
+		border-radius: 10px;
+
+		> span {
+			display: inline-flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 6px;
+		}
+
+		a {
+			color: inherit;
+
+			&:hover {
+				color: var(--tjn-color-theme-primary);
+			}
+		}
+
+		@media #{$sm} {
+			font-size: 18px;
+		}
+		@media #{$xs} {
+			font-size: 16px;
+		}
+	}
+}
+/* !END: Page Header CSS */

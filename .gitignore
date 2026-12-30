@@ -1,0 +1,34 @@
+.DS_Store
+.vscode
+.htaccess
+wp-config.php
+wp-content/uploads
+list.todo
+.idea
+wp-content/cache
+wp-content/advance-cache.php
+wp-content/wpo-cache
+wp-content/fonts
+wp-content/upgrade
+wp-content/languages 
+wp-content/debug.log 
+wp-content/edunex-html
+wp-content/wf-licensing.log
+.litespeed_flag
+error_log
+wp-content/litespeed
+wp-content/upgrade-temp-backup
+wp-content/novamira-sandbox
+wp-content/plugins/novamira
+.mcp.json
+CLAUDE.md
+.claude
+
+# Ignore all zip files
+*.zip
+
+# .map files
+*.map
+
+# Allow zip files inside /inc/plugins/
+!/wp-content/themes/quorum/inc/plugins/*.zip

@@ -1,0 +1,47 @@
+.elementor-panel .elementor-element .icon .tjn-icon:after {
+	background-image: url(../../images/editor/tjni.svg);
+	background-position: 50%;
+	background-size: cover;
+	content: "";
+	filter: grayscale(0);
+	height: 18px;
+	position: absolute;
+	right: 6px;
+	top: 6px;
+	transition: 0.3s;
+	width: 18px;
+}
+.elementor-panel .elementor-element:hover .icon .tjn-icon:after {
+	filter: grayscale(0);
+	opacity: 1;
+	transform: scale(1.2);
+}
+.elementor-panel :is(.elementor-panel-menu-item)[class*="elementor-panel-menu-item-tjn-"] {
+	position: relative;
+}
+.elementor-panel :is(.elementor-panel-menu-item)[class*="elementor-panel-menu-item-tjn-"]:after {
+	background-image: url(../../images/editor/tjni.svg);
+	background-position: 50%;
+	background-size: cover;
+	content: "";
+	display: inline-block;
+	height: 16px;
+	inset-inline-end: 1em;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	vertical-align: middle;
+	width: 16px;
+}
+.tjni-logo:after {
+	background-image: url(../../images/editor/tjni.svg);
+	background-position: 50%;
+	background-size: contain;
+	content: "";
+	display: inline-block;
+	height: 20px;
+	margin-right: 2px;
+	margin-top: -4px;
+	vertical-align: middle;
+	width: 20px;
+}

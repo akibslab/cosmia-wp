@@ -1,0 +1,215 @@
+@use "../utilities" as *;
+
+/**----------------------------------------
+START: Theme Default CSS
+----------------------------------------*/
+* {
+	&::placeholder {
+		color: var(--tjn-color-text-placeholder);
+		opacity: 1;
+	}
+}
+
+body {
+	font-size: var(--tjn-fs-body);
+	font-family: var(--tjn-ff-body);
+	font-weight: var(--tjn-fw-regular);
+	color: var(--tjn-color-text-body);
+	line-height: 1.6;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--tjn-ff-heading);
+	font-weight: var(--tjn-fw-bold);
+	color: var(--tjn-color-heading-primary);
+	line-height: 1.2;
+
+	a {
+		&:hover {
+			color: var(--tjn-color-theme-primary);
+		}
+	}
+}
+
+a,
+button,
+.btn {
+	color: var(--tjn-color-theme-primary);
+
+	&:hover,
+	&:focus {
+		color: var(--tjn-color-theme-primary);
+	}
+}
+button {
+	background-color: var(--tjn-color-theme-primary);
+	color: var(--tjn-color-common-black);
+	border: 1px solid var(--tjn-color-theme-primary);
+}
+label {
+	color: var(--tjn-ff-heading);
+	font-weight: var(--tjn-fw-medium);
+	line-height: 1.2;
+	color: var(--tjn-color-heading-primary);
+	margin-bottom: 10px;
+}
+select,
+.nice-select,
+input[type="search"],
+input[type="tel"],
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"],
+input[type="time"],
+textarea {
+	background-color: transparent;
+	width: 100%;
+	height: auto;
+	min-height: 45px;
+	font-family: var(--tjn-ff-body);
+	font-size: var(--tjn-fs-body);
+	font-weight: var(--tjn-fw-medium);
+	line-height: 1.6;
+	border: 1px solid var(--tjn-color-border-1);
+	color: var(--tjn-color-heading-primary);
+	padding: 15px 25px;
+	border-radius: 10px;
+
+	&:focus {
+		border-color: var(--tjn-color-theme-secondary);
+	}
+}
+textarea {
+	min-height: 130px;
+}
+:-webkit-autofill {
+	box-shadow: 0 0 0px 1000px var(--tjn-color-common-white) inset;
+	-webkit-text-fill-color: var(--tjn-color-text-body);
+}
+
+// glightbox
+.glightbox-clean {
+	.gnext,
+	.gprev {
+		&.disabled {
+			display: none;
+		}
+	}
+}
+
+// GSAP Animations
+html,
+body {
+	height: auto;
+}
+body:not(.elementor-editor-active) {
+	#smooth-content {
+		min-height: 100%;
+		will-change: transform;
+	}
+
+	.tjn-animation-fade,
+	.tjn-animation-move {
+		opacity: 0;
+		visibility: hidden;
+		will-change: transform, opacity;
+	}
+	.tjn-animation-char,
+	.tjn-animation-word,
+	.tjn-animation-text_move,
+	.tjn-animation-text_reveal {
+		.sec_title,
+		.elementor-heading-title,
+		&.elementor-widget-text-editor p {
+			opacity: 0;
+			visibility: hidden;
+			will-change: transform, opacity;
+		}
+	}
+	.tjn-animation-char .char,
+	.tjn-animation-word .word,
+	.tjn-animation-text_move .line,
+	.tjn-animation-text_reveal .char {
+		opacity: 0;
+		visibility: hidden;
+		will-change: transform, opacity;
+	}
+}
+.anim-reveal-line {
+	overflow: hidden;
+}
+.tjn-animation-text_invert {
+	.char {
+		display: inline-block;
+		will-change: transform, opacity;
+		backface-visibility: hidden;
+		transform: translateZ(0);
+	}
+	.split-line {
+		overflow: hidden;
+	}
+}
+.tjn-animation-text_spin {
+	position: relative;
+	perspective: 1000px;
+	transform-style: preserve-3d;
+
+	.elementor-heading-title {
+		line-height: inherit;
+	}
+
+	.elementor-heading-title,
+	.sec_title,
+	.duplicate-text {
+		display: inline-block;
+		position: relative;
+		transform-style: preserve-3d;
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+		will-change: transform, opacity;
+	}
+	.duplicate-text {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+	.char {
+		display: inline-block;
+		transform-style: preserve-3d;
+		backface-visibility: hidden;
+		will-change: transform, opacity;
+		-webkit-font-smoothing: antialiased;
+	}
+}
+.tjn-img-reveal-wrap {
+	position: relative;
+	overflow: hidden;
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		will-change: transform;
+	}
+}
+.tjn-zoom-in-wrap {
+	overflow: hidden;
+	display: block;
+	min-height: 1px;
+}
+.tjn-img-parallax {
+	background-position: 50% 0%;
+	background-attachment: scroll;
+	will-change: background-position;
+}
+/* !END: Theme Default CSS */

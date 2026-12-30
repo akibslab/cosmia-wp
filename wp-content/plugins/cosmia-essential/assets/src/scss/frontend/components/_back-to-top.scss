@@ -1,0 +1,89 @@
+@use "../utilities" as *;
+/**----------------------------------------
+START: Back to top CSS
+----------------------------------------*/
+.tjn_back-to-top {
+	position: fixed;
+	inset-inline-end: 50px;
+	bottom: 50px;
+	height: 46px;
+	width: 46px;
+	cursor: pointer;
+	display: block;
+	border-radius: 50px;
+	background-color: var(--tjn-color-common-white);
+	z-index: 999;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(50px);
+	transition: all 0.5s ease;
+
+	&::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		border: 2px solid var(--tjn-color-theme-secondary);
+		opacity: 0.3;
+		border-radius: 50%;
+		z-index: -1;
+	}
+
+	&::after {
+		position: absolute;
+		content: "\e953";
+		font-family: var(--tjn-ff-icons);
+		font-size: 20px;
+		line-height: 1;
+		color: var(--tjn-color-theme-secondary);
+		inset-inline-start: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%) rotate(-90deg);
+	}
+
+	&.active-progress {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+
+		&:hover {
+			transform: translateY(-5px);
+		}
+	}
+
+	svg {
+		position: relative;
+		z-index: 2;
+
+		path {
+			fill: none;
+		}
+
+		&.progress-circle {
+			path {
+				stroke: var(--tjn-color-theme-secondary);
+				stroke-width: 4;
+				box-sizing: border-box;
+				-webkit-transition: all 200ms linear;
+				transition: all 200ms linear;
+			}
+		}
+	}
+
+	@media #{$lg} {
+		inset-inline-end: 40px;
+		bottom: 40px;
+	}
+	@media #{$md, $sm} {
+		inset-inline-end: 30px;
+		bottom: 30px;
+	}
+	@media #{$xs} {
+		inset-inline-end: 20px;
+		bottom: 20px;
+	}
+}
+
+/* !END: Back to top CSS */

@@ -1,0 +1,58 @@
+@use "../utilities" as *;
+
+/* START: Preloader CSS */
+.preloader {
+	position: fixed;
+	top: 0;
+	inset-inline-start: 0;
+	inset-inline-end: 0;
+	bottom: 0;
+	z-index: 1000;
+	background-color: var(--tjn-color-common-white);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	.loader_content,
+	.loading {
+		height: 100px;
+		position: relative;
+		width: 100px;
+		border-radius: 100%;
+	}
+
+	.loader_content {
+		margin: 40px auto;
+	}
+	.loading {
+		border: 1px solid transparent;
+		border-color: transparent var(--tjn-color-theme-secondary) transparent var(--tjn-color-theme-secondary);
+		animation: rotate-loading 1.5s linear 0s infinite normal;
+		transform-origin: 50% 50%;
+		transition: all 0.5s ease-in-out;
+	}
+	.loader_image {
+		position: absolute;
+		top: 50%;
+		inset-inline-start: 50%;
+		max-width: 66px;
+		height: auto;
+		transform: translate(-50%, -50%);
+
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+	}
+}
+
+@keyframes rotate-loading {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}
+/* END: Preloader CSS */

@@ -1,0 +1,156 @@
+@use "../utilities" as *;
+
+/**----------------------------------------
+START: Button CSS
+----------------------------------------*/
+.tjn {
+	&-btn-primary {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 20px;
+		font-size: 18px;
+		line-height: 1.3;
+		font-family: var(--tjn-ff-heading);
+		font-weight: var(--tjn-fw-sbold);
+		color: var(--tjn-color-common-white);
+		padding: 4px 4px 4px 20px;
+		background-color: var(--tjn-color-theme-primary);
+		text-align: center;
+		border-radius: 8px;
+		z-index: 1;
+		overflow: hidden;
+
+		.btn_text {
+			overflow: hidden;
+			> span {
+				display: flex;
+				line-height: inherit;
+				text-shadow: 0 30px 0;
+				backface-visibility: hidden;
+				transform: translateY(0);
+				@include transition(0.4s ease-in-out);
+			}
+		}
+		.btn_icon {
+			display: inline-flex;
+			justify-content: center;
+			align-items: center;
+			width: 42px;
+			height: 42px;
+			font-size: 20x;
+			line-height: 1;
+			overflow: hidden;
+			background-color: var(--tjn-color-theme-secondary);
+			border-radius: 8px;
+			color: var(--tjn-color-common-white);
+
+			i,
+			svg {
+				display: inline-flex;
+				line-height: 1;
+				transform: rotate(-45deg);
+				@include transition(all 0.3s ease-in-out);
+			}
+			svg {
+				max-width: 22px;
+				height: auto;
+			}
+		}
+
+		&:hover,
+		&:focus {
+			color: var(--tjn-color-common-white);
+
+			.btn_text {
+				> span {
+					transform: translateY(-30px);
+				}
+			}
+			.btn_icon {
+				color: var(--tjn-color-common-white);
+
+				i,
+				svg {
+					transform: rotate(0);
+				}
+			}
+		}
+	}
+
+	&-btn-text-inline {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		font-family: var(--tjn-ff-heading);
+		font-size: 16px;
+		line-height: 1.3;
+		font-weight: var(--tjn-fw-sbold);
+		color: var(--tjn-color-theme-secondary);
+		padding: 0;
+		background-color: transparent;
+		text-align: center;
+		border-radius: 0;
+		z-index: 1;
+
+		.btn_text {
+			overflow: hidden;
+			> span {
+				display: flex;
+				line-height: inherit;
+				text-shadow: 0 30px 0;
+				backface-visibility: hidden;
+				transform: translateY(0);
+				@include transition(0.4s ease-in-out);
+			}
+		}
+		.btn_icon {
+			display: inline-flex;
+			justify-content: center;
+			align-items: center;
+			width: auto;
+			height: auto;
+			font-size: 22px;
+			line-height: 1;
+			overflow: hidden;
+			background-color: transparent;
+			border-radius: 0;
+			color: var(--tjn-color-theme-secondary);
+
+			i,
+			svg {
+				display: inline-flex;
+				line-height: 1;
+				transform: rotate(-45deg);
+				@include transition(all 0.3s ease-in-out);
+			}
+			svg {
+				max-width: 22px;
+				height: auto;
+			}
+		}
+
+		&:hover,
+		&:focus {
+			color: var(--tjn-color-theme-secondary);
+
+			.btn_text {
+				> span {
+					transform: translateY(-30px);
+				}
+			}
+			.btn_icon {
+				color: var(--tjn-color-theme-secondary);
+
+				i,
+				svg {
+					transform: rotate(0);
+				}
+			}
+		}
+	}
+}
+/* !END: Button CSS */
