@@ -44,7 +44,7 @@ Redux::set_section('cosmia_options', [
       'type'        => 'textarea',
       'rows'        => 3,
       'title'       => esc_html__('Copyright Text', 'cosmia-essential'),
-      'default'     => tjn_kses('&copy; [year] <a target="_blank" href="#">Cosmia</a> All Rights Reserved.'),
+      'default'     => tjn_kses('&copy; [year] <a target="_blank" href="#">Cosmia</a>. All Rights Reserved.'),
       'description' => esc_html__('Enter the footer copyright text here.', 'cosmia-essential'),
     ]
   ]

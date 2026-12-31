@@ -6,14 +6,13 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
-$tjnFooterColumns = tjn_option("tjn_footer_widget_column", 4);
-$tjnFooterMenu = tjn_option("tjn_footer_menu", '0');
+$tjnFooterColumns              = tjn_option("tjn_footer_widget_column", 4);
+$tjnFooterMenu                 = tjn_option("tjn_footer_menu", '0');
 $tjnFooterCopyrightMiddleClass = !empty($tjnFooterMenu) ? 'justify-content-center justify-content-md-between' : 'justify-content-center';
-
 
 for ($num = 1; $num <= $tjnFooterColumns; $num++) {
 
@@ -40,12 +39,12 @@ for ($num = 1; $num <= $tjnFooterColumns; $num++) {
       $footer_class = 'col-md-6 col-lg-4 col-xl-3';
       break;
   }
-}
-?>
-<!-- start: Theme Default Footer -->
-<footer class="tjn-footer tjn-footer-1">
+} ?>
 
-  <?php if (is_active_sidebar('footer-1') || is_active_sidebar('footer-2') || is_active_sidebar('footer-3') || is_active_sidebar('footer-4')) : ?>
+<!-- start: Theme Default Footer -->
+<footer class="tjn-footer tjn-footer-1 dark-bg">
+
+  <?php if (is_active_sidebar('footer-1') || is_active_sidebar('footer-2') || is_active_sidebar('footer-3') || is_active_sidebar('footer-4')): ?>
     <!-- footer widgets -->
     <div class="footer_widgets">
       <div class="container">
@@ -72,7 +71,7 @@ for ($num = 1; $num <= $tjnFooterColumns; $num++) {
               <?php tjn_copyright_text(); ?>
             </div>
 
-            <?php if (!empty($tjnFooterMenu)) : ?>
+            <?php if (!empty($tjnFooterMenu)): ?>
               <div class="tjn_footer_bottom_menu">
                 <?php tjn_footer_menu(); ?>
               </div>
