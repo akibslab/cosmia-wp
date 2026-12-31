@@ -7,7 +7,7 @@
   */
 	@each $ff, $shades in $font-family {
 		@each $shade, $value in $shades {
-			--tjn-#{$ff}-#{$shade}: #{$value};
+			--tj-#{$ff}-#{$shade}: #{$value};
 		}
 	}
 
@@ -16,7 +16,7 @@
   */
 	@each $fw, $shades in $font-scale {
 		@each $shade, $value in $shades {
-			--tjn-#{$fw}-#{$shade}: #{$value};
+			--tj-#{$fw}-#{$shade}: #{$value};
 		}
 	}
 
@@ -25,7 +25,7 @@
   */
 	@each $fs, $shades in $font-size {
 		@each $shade, $value in $shades {
-			--tjn-#{$fs}-#{$shade}: #{$value};
+			--tj-#{$fs}-#{$shade}: #{$value};
 		}
 	}
 
@@ -34,7 +34,7 @@
   */
 	@each $color, $shades in $colors {
 		@each $shade, $value in $shades {
-			--tjn-color-#{$color}-#{$shade}: #{$value};
+			--tj-color-#{$color}-#{$shade}: #{$value};
 		}
 	}
 }

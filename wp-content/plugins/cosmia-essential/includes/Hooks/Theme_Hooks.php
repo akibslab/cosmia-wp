@@ -54,7 +54,7 @@ class Theme_Hooks {
 
     add_action('tjn_breadcrumbs', [$this, 'tjn_render_breadcrumbs']);
 
-    add_action('tjn_cosmia_render_header', [$this, 'tjn_render_header']);
+    add_action('tjn_cosmia_render_header', [$this, 'render_header']);
 
     add_action('tjn_cosmia_render_footer', [$this, 'tjn_render_footer']);
 
@@ -223,7 +223,7 @@ class Theme_Hooks {
   /**
    * Render header
    */
-  public static function tjn_render_header() {
+  public static function render_header() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'header.php';
   }
 

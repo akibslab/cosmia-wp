@@ -29,6 +29,7 @@ if (! defined('ABSPATH')) {
 </head>
 
 <body <?php body_class(); ?>>
+  <div class="menu-overlay"></div>
 
   <?php wp_body_open(); ?>
 
@@ -38,7 +39,7 @@ if (! defined('ABSPATH')) {
   // Theme Default Header
   if (tjn_should_render_theme_location('header')) {
     if (has_action('tjn_cosmia_render_header')) {
-      do_action("tjn_cosmia_render_header");
+      do_action('tjn_cosmia_render_header');
     } else {
       get_template_part('template-parts/header');
     }

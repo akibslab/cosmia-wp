@@ -1,294 +1,414 @@
+/*!****************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[0].use[2]!./assets/src/scss/icons/frontend-icons.scss ***!
+  \****************************************************************************************************************************************************************/
 @font-face {
-	font-display: block;
-	font-family: tjn-icon;
-	font-style: normal;
-	font-weight: 400;
-	src: url(../../fonts/frontend-icons/tjn-icon.eot?mk6jw0);
-	src:
-		url(../../fonts/frontend-icons/tjn-icon.eot?mk6jw0#iefix) format("embedded-opentype"),
-		url(../../fonts/frontend-icons/tjn-icon.ttf?mk6jw0) format("truetype"),
-		url(../../fonts/frontend-icons/tjn-icon.woff?mk6jw0) format("woff"),
-		url(../../fonts/frontend-icons/tjn-icon.svg?mk6jw0#tjn-icon) format("svg");
-}
-[class*=" tjni-"],
-[class^="tjni-"] {
-	font-family: tjn-icon !important;
-	speak: never;
-	font-style: normal;
-	font-variant: normal;
-	font-weight: 400;
-	line-height: 1;
-	text-transform: none;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-}
-.tjni-reply:before {
-	content: "";
-}
-.tjni-file:before {
-	content: "";
-}
-.tjni-star-circle:before {
-	content: "";
-}
-.tjni-quote-right-outline:before {
-	content: "";
-}
-.tjni-quote-left-outline:before {
-	content: "";
-}
-.tjni-map-pin:before {
-	content: "";
-}
-.tjni-magnifying-glass:before {
-	content: "";
-}
-.tjni-envelope-2:before {
-	content: "";
-}
-.tjni-checked:before {
-	content: "";
-}
-.tjni-checked-circle-2:before {
-	content: "";
-}
-.tjni-arrow-right-2:before {
-	content: "";
-}
-.tjni-arrow-left-2:before {
-	content: "";
-}
-.tjni-angle-right:before {
-	content: "";
-}
-.tjni-angle-left:before {
-	content: "";
-}
-.tjni-planning:before {
-	content: "";
-}
-.tjni-plus:before {
-	content: "";
-}
-.tjni-progress:before {
-	content: "";
-}
-.tjni-quote-left:before {
-	content: "";
-}
-.tjni-quote-right:before {
-	content: "";
-}
-.tjni-share:before {
-	content: "";
-}
-.tjni-strategy:before {
-	content: "";
-}
-.tjni-decisions:before {
-	content: "";
-}
-.tjni-expansion:before {
-	content: "";
-}
-.tjni-minus:before {
-	content: "";
-}
-.tjni-phone:before {
-	content: "";
-}
-.tjni-play:before {
-	content: "";
-}
-.tjni-close:before {
-	content: "";
-}
-.tjni-menu:before {
-	content: "";
-}
-.tjni-execution:before {
-	content: "";
-}
-.tjni-award:before {
-	content: "";
-}
-.tjni-check:before {
-	content: "";
-}
-.tjni-checked-circle:before {
-	content: "";
-}
-.tjni-comments:before {
-	content: "";
-}
-.tjni-double-arrow-left:before {
-	content: "";
-}
-.tjni-double-arrow-right:before {
-	content: "";
-}
-.tjni-dribbble-line:before {
-	content: "";
-}
-.tjni-facebook-line:before {
-	content: "";
-}
-.tjni-instagram-line:before {
-	content: "";
-}
-.tjni-linkedin-line:before {
-	content: "";
-}
-.tjni-pinterest-line:before {
-	content: "";
-}
-.tjni-send:before {
-	content: "";
-}
-.tjni-snapchat-line:before {
-	content: "";
-}
-.tjni-spotify-line:before {
-	content: "";
-}
-.tjni-twitter-line:before {
-	content: "";
-}
-.tjni-vimeo-line:before {
-	content: "";
-}
-.tjni-youtube-line:before {
-	content: "";
-}
-.tjni-author:before {
-	content: "";
-}
-.tjni-behance-line:before {
-	content: "";
-}
-.tjni-calendar:before {
-	content: "";
-}
-.tjni-solutions:before {
-	content: "";
-}
-.tjni-spotify:before {
-	content: "";
-}
-.tjni-star:before {
-	content: "";
-}
-.tjni-success:before {
-	content: "";
-}
-.tjni-telegram:before {
-	content: "";
-}
-.tjni-threads:before {
-	content: "";
-}
-.tjni-tiktok:before {
-	content: "";
-}
-.tjni-transformation:before {
-	content: "";
-}
-.tjni-tumblr:before {
-	content: "";
-}
-.tjni-twitch:before {
-	content: "";
-}
-.tjni-vimeo:before {
-	content: "";
-}
-.tjni-whatsapp:before {
-	content: "";
-}
-.tjni-wining-time:before {
-	content: "";
-}
-.tjni-x-twitter:before {
-	content: "";
-}
-.tjni-youtube:before {
-	content: "";
-}
-.tjni-angle-down:before {
-	content: "";
-}
-.tjni-angle-up:before {
-	content: "";
-}
-.tjni-apple:before {
-	content: "";
-}
-.tjni-approach:before {
-	content: "";
-}
-.tjni-arrow-left:before {
-	content: "";
-}
-.tjni-arrow-right:before {
-	content: "";
-}
-.tjni-bluesky:before {
-	content: "";
-}
-.tjni-clock:before {
-	content: "";
-}
-.tjni-compliance:before {
-	content: "";
-}
-.tjni-consultants:before {
-	content: "";
-}
-.tjni-discord:before {
-	content: "";
-}
-.tjni-dribble:before {
-	content: "";
-}
-.tjni-envelope:before {
-	content: "";
-}
-.tjni-facebook:before {
-	content: "";
-}
-.tjni-github:before {
-	content: "";
-}
-.tjni-globe:before {
-	content: "";
-}
-.tjni-google:before {
-	content: "";
-}
-.tjni-growth:before {
-	content: "";
-}
-.tjni-instagram:before {
-	content: "";
-}
-.tjni-linkedin:before {
-	content: "";
-}
-.tjni-messenger:before {
-	content: "";
-}
-.tjni-pin:before {
-	content: "";
-}
-.tjni-pinterest:before {
-	content: "";
-}
-.tjni-search:before {
-	content: "";
-}
-.tjni-shield-check:before {
-	content: "";
-}
-.tjni-signal:before {
-	content: "";
-}
+  font-family: "tj-cosmia-icon";
+  src: url(../../fonts/frontend-icons/tj-cosmia-icon.eot?gt3v3q);
+  src: url(../../fonts/frontend-icons/tj-cosmia-icon.eot?gt3v3q#iefix) format("embedded-opentype"), url(../../fonts/frontend-icons/tj-cosmia-icon.ttf?gt3v3q) format("truetype"), url(../../fonts/frontend-icons/tj-cosmia-icon.woff?gt3v3q) format("woff"), url(../../fonts/frontend-icons/tj-cosmia-icon.svg?gt3v3q#tj-cosmia-icon) format("svg");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+i {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "tj-cosmia-icon" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tji-arrow-down-big:before {
+  content: "\e904";
+}
+
+.tji-arrow-up-big:before {
+  content: "\e905";
+}
+
+.tji-arrow-left-big:before {
+  content: "\e906";
+}
+
+.tji-arrow-right-big:before {
+  content: "\e907";
+}
+
+.tji-arrow-down:before {
+  content: "\e908";
+}
+
+.tji-arrow-up:before {
+  content: "\e909";
+}
+
+.tji-arrow-left:before {
+  content: "\e90a";
+}
+
+.tji-arrow-right:before {
+  content: "\e90b";
+}
+
+.tji-angle-down:before {
+  content: "\e900";
+}
+
+.tji-angle-left:before {
+  content: "\e901";
+}
+
+.tji-angle-right:before {
+  content: "\e902";
+}
+
+.tji-angle-up:before {
+  content: "\e903";
+}
+
+.tji-beauty:before {
+  content: "\e90c";
+}
+
+.tji-bell:before {
+  content: "\e90d";
+}
+
+.tji-brush:before {
+  content: "\e90e";
+}
+
+.tji-cart:before {
+  content: "\e90f";
+}
+
+.tji-chat:before {
+  content: "\e910";
+}
+
+.tji-check:before {
+  content: "\e911";
+}
+
+.tji-check-circle:before {
+  content: "\e912";
+}
+
+.tji-check-circle-2:before {
+  content: "\e913";
+}
+
+.tji-check-circle-3:before {
+  content: "\e914";
+}
+
+.tji-chevron-down:before {
+  content: "\e915";
+}
+
+.tji-chevron-left:before {
+  content: "\e916";
+}
+
+.tji-chevron-right:before {
+  content: "\e917";
+}
+
+.tji-chevron-up:before {
+  content: "\e918";
+}
+
+.tji-clock:before {
+  content: "\e919";
+}
+
+.tji-comedogenic:before {
+  content: "\e91a";
+}
+
+.tji-compare:before {
+  content: "\e91b";
+}
+
+.tji-cross:before {
+  content: "\e91c";
+}
+
+.tji-cube:before {
+  content: "\e91d";
+}
+
+.tji-envelope:before {
+  content: "\e91e";
+}
+
+.tji-exchange:before {
+  content: "\e91f";
+}
+
+.tji-eye:before {
+  content: "\e920";
+}
+
+.tji-eyecare:before {
+  content: "\e921";
+}
+
+.tji-eye-off:before {
+  content: "\e922";
+}
+
+.tji-facebook:before {
+  content: "\e923";
+}
+
+.tji-filter:before {
+  content: "\e924";
+}
+
+.tji-filter-2:before {
+  content: "\e925";
+}
+
+.tji-fire:before {
+  content: "\e926";
+}
+
+.tji-flashback:before {
+  content: "\e927";
+}
+
+.tji-formula:before {
+  content: "\e928";
+}
+
+.tji-fragrance:before {
+  content: "\e929";
+}
+
+.tji-gift:before {
+  content: "\e92a";
+}
+
+.tji-grid:before {
+  content: "\e92b";
+}
+
+.tji-haircare:before {
+  content: "\e92c";
+}
+
+.tji-heart:before {
+  content: "\e92d";
+}
+
+.tji-home:before {
+  content: "\e92e";
+}
+
+.tji-info:before {
+  content: "\e92f";
+}
+
+.tji-ingredients:before {
+  content: "\e930";
+}
+
+.tji-instagram:before {
+  content: "\e931";
+}
+
+.tji-leaf:before {
+  content: "\e932";
+}
+
+.tji-linkedin:before {
+  content: "\e933";
+}
+
+.tji-lipscare:before {
+  content: "\e934";
+}
+
+.tji-list:before {
+  content: "\e935";
+}
+
+.tji-loading:before {
+  content: "\e936";
+}
+
+.tji-map:before {
+  content: "\e937";
+}
+
+.tji-map-pin:before {
+  content: "\e938";
+}
+
+.tji-menu:before {
+  content: "\e939";
+}
+
+.tji-minus:before {
+  content: "\e93a";
+}
+
+.tji-nourish:before {
+  content: "\e93b";
+}
+
+.tji-order:before {
+  content: "\e93c";
+}
+
+.tji-package:before {
+  content: "\e93d";
+}
+
+.tji-phone:before {
+  content: "\e93e";
+}
+
+.tji-pinterest:before {
+  content: "\e93f";
+}
+
+.tji-play:before {
+  content: "\e940";
+}
+
+.tji-play-circle:before {
+  content: "\e941";
+}
+
+.tji-plus:before {
+  content: "\e942";
+}
+
+.tji-plus-2:before {
+  content: "\e943";
+}
+
+.tji-prepare:before {
+  content: "\e944";
+}
+
+.tji-protect:before {
+  content: "\e945";
+}
+
+.tji-quote-1:before {
+  content: "\e946";
+}
+
+.tji-quote-2:before {
+  content: "\e947";
+}
+
+.tji-return:before {
+  content: "\e948";
+}
+
+.tji-return-2:before {
+  content: "\e949";
+}
+
+.tji-routine:before {
+  content: "\e94a";
+}
+
+.tji-search:before {
+  content: "\e94b";
+}
+
+.tji-secure:before {
+  content: "\e94c";
+}
+
+.tji-select:before {
+  content: "\e94d";
+}
+
+.tji-share:before {
+  content: "\e94e";
+}
+
+.tji-shipping:before {
+  content: "\e94f";
+}
+
+.tji-size-guide:before {
+  content: "\e950";
+}
+
+.tji-skincare:before {
+  content: "\e951";
+}
+
+.tji-skin-love:before {
+  content: "\e952";
+}
+
+.tji-star:before {
+  content: "\e953";
+}
+
+.tji-star-2:before {
+  content: "\e954";
+}
+
+.tji-support:before {
+  content: "\e955";
+}
+
+.tji-texture:before {
+  content: "\e956";
+}
+
+.tji-thumb:before {
+  content: "\e957";
+}
+
+.tji-tools:before {
+  content: "\e958";
+}
+
+.tji-treat:before {
+  content: "\e959";
+}
+
+.tji-truck:before {
+  content: "\e95a";
+}
+
+.tji-twitter:before {
+  content: "\e95b";
+}
+
+.tji-user:before {
+  content: "\e95c";
+}
+
+.tji-user-circle:before {
+  content: "\e95d";
+}
+
+.tji-verified:before {
+  content: "\e95e";
+}
+
+.tji-x-twitter:before {
+  content: "\e95f";
+}
+
+.tji-zoom:before {
+  content: "\e960";
+}
+
+/*# sourceMappingURL=frontend-icons.min.css.map*/

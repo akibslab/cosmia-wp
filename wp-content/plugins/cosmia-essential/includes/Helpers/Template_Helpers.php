@@ -88,7 +88,7 @@ if (!function_exists('tjn_mobile_logo')) {
     $tjnMobileLogo = tjn_option('tjn_mobile_logo', '', 'url');
 
     if (!empty($tjnMobileLogo)) : ?>
-      <a class="offcanvas_logo" href="<?php echo esc_url(home_url('/')); ?>">
+      <a class="offcanvas_logo mobile_logo" href="<?php echo esc_url(home_url('/')); ?>">
         <img src="<?php echo esc_url($tjnMobileLogo); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
       </a>
     <?php else : ?>

@@ -29,7 +29,7 @@ START: Page Header CSS
 		z-index: 1;
 		padding-top: 200px;
 		padding-bottom: 200px;
-		background-color: var(--tjn-color-theme-bg-primary);
+		background-color: var(--tj-color-theme-bg-primary);
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
@@ -89,10 +89,10 @@ START: Page Header CSS
 		text-align: center;
 
 		.page_title {
-			font-weight: var(--tjn-fw-bold);
+			font-weight: var(--tj-fw-bold);
 			font-size: 90px;
 			line-height: 1.1;
-			color: var(--tjn-color-common-white);
+			color: var(--tj-color-common-white);
 			margin: 0;
 		}
 
@@ -136,10 +136,10 @@ START: Page Header CSS
 	}
 	&_breadcrumbs {
 		display: inline-flex;
-		font-weight: var(--tjn-fw-bold);
+		font-weight: var(--tj-fw-bold);
 		font-size: 20px;
 		line-height: 1.1;
-		color: var(--tjn-color-common-white);
+		color: var(--tj-color-common-white);
 		padding: 16px 30px;
 		background-color: rgba(255, 255, 255, 0.1);
 		backdrop-filter: blur(15px);
@@ -156,7 +156,7 @@ START: Page Header CSS
 			color: inherit;
 
 			&:hover {
-				color: var(--tjn-color-theme-primary);
+				color: var(--tj-color-theme-primary);
 			}
 		}
 

@@ -117,6 +117,17 @@
 	});
 
 	////////////////////////////////////////////////////
+	// Menu hover overlay
+	const allSubmenuParent = document.querySelectorAll(".tjn_main_navigation li:has(.sub-menu)");
+	if (allSubmenuParent.length) {
+		allSubmenuParent.forEach(li => {
+			const bodyOverlay = document.querySelector(".menu-overlay");
+			li.addEventListener("mouseenter", () => bodyOverlay.classList.add("opened"));
+			li.addEventListener("mouseleave", () => bodyOverlay.classList.remove("opened"));
+		});
+	}
+
+	////////////////////////////////////////////////////
 	// Offcanvas dropdown toggler
 	if ($(".tjnMobileMenu .main-menu_list").length) {
 		let dropdownAnchor = $(
@@ -126,7 +137,7 @@
 			let self = $(this);
 			let toggleBtn = document.createElement("BUTTON");
 			toggleBtn.setAttribute("aria-label", "dropdown toggler");
-			toggleBtn.innerHTML = "<i class='tjni-angle-down'></i>";
+			toggleBtn.innerHTML = "<span></span>";
 			self.append(function () {
 				return toggleBtn;
 			});

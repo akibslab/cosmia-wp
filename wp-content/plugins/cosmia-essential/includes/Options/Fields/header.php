@@ -49,7 +49,7 @@ Redux::set_section('cosmia_options', [
       'id'       => $prefix . 'header_button_text',
       'type'     => 'text',
       'title'    => esc_html__('Button Text', 'cosmia-essential'),
-      'default'  => esc_html__('Get Quote', 'cosmia-essential'),
+      'default'  => esc_html__('Get Started', 'cosmia-essential'),
       'required' => [
         [$prefix . 'header_button', 'equals', 1],
       ],

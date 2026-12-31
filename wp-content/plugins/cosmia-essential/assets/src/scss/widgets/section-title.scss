@@ -5,15 +5,15 @@
 	align-items: center;
 	justify-content: center;
 	border-radius: 5px;
-	background-color: var(--tjn-color-theme-primary);
-	font-weight: var(--tjn-fw-sbold);
+	background-color: var(--tj-color-theme-primary);
+	font-weight: var(--tj-fw-sbold);
 	font-size: 16px;
 	line-height: 1.2;
-	color: var(--tjn-color-theme-secondary);
+	color: var(--tj-color-theme-secondary);
 	padding: 9px 20px;
 }
 .sec_title {
-	font-weight: var(--tjn-fw-bold);
+	font-weight: var(--tj-fw-bold);
 	font-size: 50px;
 	line-height: 1.2;
 	letter-spacing: -0.02em;
@@ -21,7 +21,7 @@
 
 	.highlight,
 	span {
-		color: var(--tjn-color-theme-primary);
+		color: var(--tj-color-theme-primary);
 	}
 
 	@media #{$md} {

@@ -11,7 +11,7 @@ START: Back to top CSS
 	cursor: pointer;
 	display: block;
 	border-radius: 50px;
-	background-color: var(--tjn-color-common-white);
+	background-color: var(--tj-color-common-white);
 	z-index: 999;
 	opacity: 0;
 	visibility: hidden;
@@ -25,7 +25,7 @@ START: Back to top CSS
 		top: 0;
 		width: 100%;
 		height: 100%;
-		border: 2px solid var(--tjn-color-theme-secondary);
+		border: 2px solid var(--tj-color-theme-secondary);
 		opacity: 0.3;
 		border-radius: 50%;
 		z-index: -1;
@@ -34,10 +34,10 @@ START: Back to top CSS
 	&::after {
 		position: absolute;
 		content: "\e953";
-		font-family: var(--tjn-ff-icons);
+		font-family: var(--tj-ff-icons);
 		font-size: 20px;
 		line-height: 1;
-		color: var(--tjn-color-theme-secondary);
+		color: var(--tj-color-theme-secondary);
 		inset-inline-start: 50%;
 		top: 50%;
 		transform: translate(-50%, -50%) rotate(-90deg);
@@ -63,7 +63,7 @@ START: Back to top CSS
 
 		&.progress-circle {
 			path {
-				stroke: var(--tjn-color-theme-secondary);
+				stroke: var(--tj-color-theme-secondary);
 				stroke-width: 4;
 				box-sizing: border-box;
 				-webkit-transition: all 200ms linear;

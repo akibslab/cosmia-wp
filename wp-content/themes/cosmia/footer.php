@@ -19,7 +19,7 @@ if (! defined('ABSPATH')) {
 // Theme Default Footer
 if (tjn_should_render_theme_location('footer')) {
   if (has_action('tjn_cosmia_render_footer')) {
-    do_action("tjn_cosmia_render_footer");
+    do_action('tjn_cosmia_render_footer');
   } else {
     get_template_part('template-parts/footer');
   }

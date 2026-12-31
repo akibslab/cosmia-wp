@@ -5,16 +5,28 @@ START: Offcanvas CSS
 .tjn {
 	&_default_offcanvas {
 		position: fixed;
+		inset-inline-end: 0;
 		top: 0;
-		right: 0;
-		width: 507px;
+		width: 450px;
 		height: 100%;
-		transition-duration: 0.5s;
+		box-shadow: -5px 0 20px -5px rgba(0, 0, 0, 0.1);
+		transition-duration: 1s;
 		z-index: 999;
+		-ms-overflow-style: none;
 		scrollbar-width: none;
 		overflow-y: scroll;
+		border-radius: 0;
+		overflow: hidden;
 		@include transition(all 0.8s cubic-bezier(0.9, 0.03, 0, 0.96) 0.3s);
 		@include transform(translateX(110%));
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
+		@media #{$xs} {
+			width: 320px;
+		}
 
 		&.opened {
 			@include transition(all 0.8s cubic-bezier(0.9, 0.03, 0, 0.96) 0.3s);
@@ -28,7 +40,7 @@ START: Offcanvas CSS
 			top: 0;
 			z-index: 998;
 			left: 0;
-			backdrop-filter: blur(10px);
+			background-color: color-mix(in srgb, var(--tj-color-theme-bg-dark) 60%, transparent);
 			@include transition(all 0.5s ease-in 0.7s);
 			@include transform(translateX(110%));
 
@@ -40,7 +52,7 @@ START: Offcanvas CSS
 
 		.offcanvas {
 			&_bg {
-				background-color: var(--tjn-color-common-white);
+				background-color: var(--tj-color-theme-bg);
 				background-repeat: no-repeat;
 				background-size: cover;
 				background-position: center;
@@ -48,199 +60,223 @@ START: Offcanvas CSS
 				width: 100%;
 				position: absolute;
 				top: 0;
-				left: 0;
+				inset-inline-start: 0;
 				z-index: -1;
 			}
 			&_wrapper {
-				padding: 45px 50px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				position: relative;
+				padding: 25px 30px 40px;
+				overflow: auto;
 				height: 100%;
-				overflow-y: auto;
-				scrollbar-width: none;
+				@media #{$xs} {
+					padding: 20px;
+				}
 			}
 
 			&_top {
-				border-bottom: 1px solid var(--tjn-color-border-1);
-				padding-bottom: 31px;
+				margin-bottom: 50px;
 			}
-
 			&_logo {
-				display: inline-flex;
-				max-width: 120px;
-				width: 100%;
+				.mobile_logo {
+					display: inline-block;
+					max-width: 150px;
+					width: 100%;
+				}
 			}
-			&_site_title {
-				font-size: 32px;
-				line-height: 1;
-				font-weight: var(--tjn-fw-sbold);
-				color: var(--tjn-color-theme-secondary);
-			}
-
 			&_close {
-				display: inline-flex;
-				gap: 10px;
-				align-items: center;
-				background-color: transparent;
-				border: none;
-				font-family: var(--tjn-ff-heading);
-				font-weight: var(--tjn-fw-sbold);
-				font-size: 16px;
-				line-height: 1.2;
-				color: var(--tjn-color-heading-primary);
-
-				.icon {
-					display: inline-flex;
-					font-size: 25px;
+				&_btn {
+					display: inline-block;
+					font-size: 20px;
 					line-height: 1;
-
-					i,
+					color: var(--tj-color-heading-primary);
+					background-color: transparent;
+					display: inline-flex;
+					align-items: center;
+					justify-content: center;
 					svg {
-						display: inline-flex;
-						line-height: 1;
+						width: 20px;
+						height: 20px;
+						transition: all 0.4s ease-in-out;
+						path {
+							stroke-width: 2px;
+						}
 					}
-					svg {
-						max-width: 25px;
-						height: auto;
+					&:hover {
+						i,
+						svg,
+						img {
+							@include transform(rotate(90deg));
+						}
 					}
-				}
-			}
-
-			&_button {
-				margin-top: 46px;
-			}
-		}
-
-		@media #{$md, $sm} {
-			max-width: 450px;
-
-			.offcanvas {
-				&_wrapper {
-					padding: 45px 50px;
-				}
-			}
-		}
-		@media #{$xs} {
-			max-width: 350px;
-
-			.offcanvas {
-				&_wrapper {
-					padding: 30px 15px 60px 15px;
-				}
-				&_menu {
-					margin-top: 36px;
 				}
 			}
 		}
 	}
 
 	&_default_offcanvas_menu {
-		position: relative;
-		overflow: hidden;
-		margin-top: 45px;
-		margin-bottom: 80px;
+		margin-bottom: 50px;
 
-		.main-menu_list,
+		.menu-list,
 		ul {
+			display: inline-block;
+			width: 100%;
 			margin: 0;
 			padding: 0;
 			list-style: none;
-			overflow: hidden;
-
 			> li {
 				position: relative;
-
-				&:not(:last-child) {
-					margin-bottom: 17px;
-				}
-
+				&.page_item_has_children,
 				&.has-dropdown,
 				&.menu-item-has-children {
 					a {
 						button {
-							position: absolute;
-							top: 0;
-							inset-inline-start: 0;
-							width: 100%;
-							height: 100%;
-							border: none;
-							padding: 0;
-							background-color: transparent;
+							cursor: pointer;
 							display: flex;
 							align-items: center;
 							justify-content: end;
-							text-align: right;
-							font-size: 80%;
-							line-height: 1;
-							color: inherit;
+							text-align: end;
+							position: absolute;
+							top: 0;
+							inset-inline-end: 0;
+							width: 100%;
+							height: 100%;
+							z-index: 2;
+							outline: none;
+							box-shadow: none;
+							background: none;
 
-							i {
-								transition: transform 0.4s;
+							span {
+								display: inline-flex;
+								position: relative;
+								width: 12px;
+								height: 12px;
+
+								&::before,
+								&::after {
+									background-color: var(--tj-color-dark-1);
+									content: "";
+									margin: auto;
+									position: absolute;
+									top: 0;
+									bottom: 0;
+									left: 0;
+									right: 0;
+									transition: 0.4s ease 0.1s;
+									z-index: 1;
+								}
+								&::before {
+									width: 2px;
+									height: 100%;
+								}
+								&::after {
+									width: 100%;
+									height: 2px;
+								}
 							}
 						}
-
 						&.expanded {
+							color: var(--tj-color-theme-primary);
 							button {
-								i {
-									transform: rotate(180deg);
+								span {
+									&::after,
+									&::before {
+										background-color: var(--tj-color-theme-primary);
+									}
+									&::before {
+										transform: rotate(90deg);
+									}
 								}
 							}
 						}
 					}
 				}
-
 				> a {
-					display: block;
-					position: relative;
-					color: var(--tjn-color-heading-primary);
-					width: 100%;
-					font-family: var(--tjn-ff-heading);
-					font-weight: var(--tjn-fw-sbold);
-					font-size: 24px;
-					line-height: 1.2;
-					text-transform: uppercase;
-					padding: 0;
+					color: var(--tj-color-heading-primary);
 					border: none;
-					@include transition(all 0.4s ease-in-out 0s);
-
-					&.expanded {
-						color: var(--tjn-color-heading-primary);
+					display: block;
+					font-size: 15px;
+					line-height: 1.5;
+					font-family: var(--tj-ff-body);
+					font-weight: var(--tj-fw-medium);
+					padding: 15px 0;
+					text-transform: uppercase;
+					position: relative;
+					border-bottom: 1px dashed var(--tj-color-border-1);
+					&:hover {
+						color: var(--tj-color-theme-primary);
 					}
 				}
-
+				ul.children,
 				ul.sub-menu {
-					list-style: none;
-					padding: 0;
-					margin: 0;
+					padding-left: 20px;
+					margin-bottom: 0;
 					display: none;
-
 					> li {
-						padding-left: 15px;
 						position: relative;
-						margin-top: 5px;
-						margin-bottom: 0;
-
 						> a {
+							white-space: nowrap;
+							overflow: hidden;
+							text-overflow: ellipsis;
 							position: relative;
-							display: block;
-							width: 100%;
-							font-family: var(--tjn-ff-heading);
-							font-weight: var(--tjn-fw-sbold);
-							font-size: 18px;
-							line-height: 1.6;
-							opacity: 1;
-							letter-spacing: 0;
-							padding: 0;
-							text-transform: inherit;
-							color: var(--tjn-color-heading-primary);
-							border: none;
-
-							&.expanded {
-								color: var(--tjn-color-heading-primary);
+							font-weight: var(--tj-fw-regular);
+							button {
+								top: 3px;
 							}
 						}
 					}
 				}
 			}
 		}
+		.megamenu-inner {
+			display: block;
+		}
+		.megamenu {
+			padding: 0;
+			.title {
+				margin-bottom: 0;
+				padding: 15px 0;
+				border-bottom: 1px dashed var(--tj-color-border-1);
+				font-weight: var(--tj-fw-medium);
+			}
+			.megamenu-list > li > a .text::before {
+				display: none;
+			}
+			.megamenu-list > li {
+				padding: 0;
+				margin-bottom: 0;
+			}
+			.megamenu-list > li > a {
+				display: flex;
+				color: var(--tj-color-heading-primary);
+				line-height: 1.5;
+				font-family: var(--tj-ff-body);
+				font-weight: var(--tj-fw-regular);
+				padding: 15px 0;
+			}
+		}
 	}
 }
 /* !END: Offcanvas CSS */
+.shop-filter-overlay,
+.menu-overlay {
+	height: 100%;
+	width: 100%;
+	position: fixed;
+	top: 0;
+	z-index: 999;
+	inset-inline-start: 0;
+	opacity: 0;
+	visibility: hidden;
+	transition: all 0.3s ease-out 0s;
+	background-color: var(--tj-color-theme-bg-dark);
+	&.opened {
+		opacity: 0.6;
+		visibility: visible;
+	}
+}
+.menu-overlay {
+	z-index: 90;
+}
