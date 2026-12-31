@@ -52,7 +52,7 @@ class Theme_Hooks {
 
     add_action('wp_footer', [$this, 'tjn_custom_cursor']);
 
-    add_action('tjn_breadcrumbs', [$this, 'tjn_render_breadcrumbs']);
+    add_action('tjn_cosmia_render_breadcrumbs', [$this, 'render_breadcrumbs']);
 
     add_action('tjn_cosmia_render_header', [$this, 'render_header']);
 
@@ -66,7 +66,7 @@ class Theme_Hooks {
 
     add_action('tjn_cosmia_render_404', [$this, 'tjn_render_404']);
 
-    add_action('tjn_cosmia_page_header', [$this, 'tjn_cosmia_page_header_function']);
+    add_action('tjn_cosmia_render_page_header', [$this, 'render_page_header']);
 
     add_action('tjn_cosmia_content_main', [$this, 'tjn_content_main']);
 
@@ -176,11 +176,11 @@ class Theme_Hooks {
   /**
    * Breadcrumbs
    */
-  public function tjn_render_breadcrumbs($args = []) {
+  public function render_breadcrumbs($args = []) {
     $defaults = [
       'tag'       => 'nav',
-      'class'     => 'tjn_breadcrumbs',
-      'separator' => '&#47;',
+      'class'     => 'tjn_breadcrumbs tj-page-link',
+      'separator' => '<i class="tji-chevron-right"></i>',
     ];
 
     $tjnCurrentTitleLength = tjn_option("tjn_page_header_navigation_current_title_length", esc_html__("3", 'cosmia-essential'));
@@ -192,8 +192,7 @@ class Theme_Hooks {
     if (empty($items)) return;
 
     echo '<' . esc_attr($args['tag']) . ' class="' . esc_attr($args['class']) . '">';
-
-    echo '<span>';
+    echo '<span><i class="tji-home"></i></span>';
 
     $total = count($items);
 
@@ -216,7 +215,6 @@ class Theme_Hooks {
       }
     }
 
-    echo '</span>';
     echo '</' . esc_attr($args['tag']) . '>';
   }
 
@@ -265,7 +263,7 @@ class Theme_Hooks {
   /**
    * Render page header
    */
-  public static function tjn_cosmia_page_header_function() {
+  public static function render_page_header() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'page-header.php';
   }
 

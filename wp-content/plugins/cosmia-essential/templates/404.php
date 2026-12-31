@@ -20,7 +20,7 @@ do_action('tjn_before_main_content'); // Before Main Content
 
 <main id="content" class="site-main tjn-content">
 
-  <?php do_action('tjn_cosmia_page_header'); // page header
+  <?php do_action('tjn_cosmia_render_page_header'); // page header
   ?>
 
   <div class="tjn-error-page error-404 not-found section-padding">

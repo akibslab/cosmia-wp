@@ -3,169 +3,114 @@
 /**----------------------------------------
 START: Page Header CSS
 ----------------------------------------*/
-.absolute-header {
-	.tjn {
-		&-page-header {
-			padding-top: 300px;
-
-			@media #{$xxl, $xl} {
-				padding-top: 280px;
-			}
-			@media #{$lg} {
-				padding-top: 260px;
-			}
-			@media #{$md} {
-				padding-top: 240px;
-			}
-			@media #{$sm, $xs} {
-				padding-top: 220px;
-			}
-		}
-	}
-}
-.tjn {
-	&-page-header {
-		position: relative;
-		z-index: 1;
-		padding-top: 200px;
-		padding-bottom: 200px;
-		background-color: var(--tj-color-theme-bg-primary);
-		background-size: cover;
+.tj-page {
+	&-header {
+		padding-top: 195px;
+		padding-bottom: 195px;
 		background-position: center;
+		background-size: cover;
 		background-repeat: no-repeat;
-
-		&::after {
-			content: "";
-			position: absolute;
-			inset-inline-start: 0;
-			top: 0;
-			width: 100%;
-			height: 100%;
-			background-color: rgba(6, 61, 47, 0.8);
-			z-index: -1;
-			pointer-events: none;
-		}
-
-		.left_shape {
-			position: absolute;
-			inset-inline-start: 0;
-			bottom: 0;
-			pointer-events: none;
-		}
-
-		@media #{$xxl, $xl} {
-			padding-top: 180px;
-			padding-bottom: 180px;
-		}
-		@media #{$lg} {
-			padding-top: 160px;
-			padding-bottom: 160px;
-
-			.left_shape {
-				max-width: 400px;
-			}
-		}
-		@media #{$md} {
-			padding-top: 140px;
-			padding-bottom: 140px;
-
-			.left_shape {
-				max-width: 300px;
-			}
-		}
-		@media #{$sm, $xs} {
-			padding-top: 120px;
-			padding-bottom: 120px;
-
-			.left_shape {
-				max-width: 250px;
-			}
-		}
-	}
-	&_page_header_content {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		text-align: center;
-
-		.page_title {
-			font-weight: var(--tj-fw-bold);
-			font-size: 90px;
-			line-height: 1.1;
-			color: var(--tj-color-common-white);
-			margin: 0;
-		}
-
-		.tjn_breadcrumbs {
-			margin-top: 20px;
-		}
-
+		background-color: var(--tj-color-theme-bg-dark);
+		position: relative;
+		overflow: hidden;
+		z-index: 0;
 		@media #{$xxl} {
-			.page_title {
-				font-size: 84px;
-			}
+			padding: 150px 0;
 		}
 		@media #{$xl} {
-			.page_title {
-				font-size: 70px;
-			}
+			padding: 120px 0;
 		}
 		@media #{$lg} {
-			.page_title {
-				font-size: 65px;
-			}
+			padding: 100px 0;
 		}
 		@media #{$md} {
-			.page_title {
-				font-size: 60px;
-			}
+			padding: 80px 0;
 		}
-		@media #{$sm} {
-			.page_title {
-				font-size: 55px;
-			}
+		@media #{$sm, $xs} {
+			padding: 60px 0;
 		}
-		@media #{$xs} {
-			.page_title {
-				font-size: 45px;
+		&-content {
+			position: relative;
+			z-index: 2;
+		}
+		.tj-page-link {
+			margin-bottom: 30px;
+			@media #{$md,$xs, $sm} {
+				margin-bottom: 20px;
 			}
-			.tjn_breadcrumbs {
-				margin-top: 15px;
+			span {
+				color: var(--tj-color-light-1);
+				i {
+					color: var(--tj-color-light-1);
+				}
+				a {
+					color: var(--tj-color-light-1);
+					&:hover {
+						color: var(--tj-color-theme-primary);
+					}
+				}
 			}
 		}
 	}
-	&_breadcrumbs {
+	&-title {
+		font-size: 56px;
+		line-height: 1.17;
+		color: var(--tj-color-light-1);
+		margin-bottom: 0;
+		@media #{$lg} {
+			font-size: 46px;
+		}
+		@media #{$md} {
+			font-size: 38px;
+		}
+		@media #{$xs, $sm} {
+			font-size: 34px;
+		}
+	}
+	&-link {
 		display: inline-flex;
-		font-weight: var(--tj-fw-bold);
-		font-size: 20px;
-		line-height: 1.1;
-		color: var(--tj-color-common-white);
-		padding: 16px 30px;
-		background-color: rgba(255, 255, 255, 0.1);
-		backdrop-filter: blur(15px);
-		border-radius: 10px;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		position: relative;
+		z-index: 2;
 
-		> span {
-			display: inline-flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: 6px;
-		}
-
-		a {
-			color: inherit;
-
-			&:hover {
-				color: var(--tj-color-theme-primary);
-			}
-		}
-
-		@media #{$sm} {
-			font-size: 18px;
-		}
-		@media #{$xs} {
+		span {
+			color: var(--tj-color-dark-1);
 			font-size: 16px;
+			font-weight: var(--tj-fw-medium);
+			position: relative;
+			display: inline-block;
+			line-height: 1;
+			i {
+				display: inline-flex;
+				line-height: 1;
+				font-size: 16px;
+				color: var(--tj-color-dark-1);
+				margin-inline-end: -1px;
+			}
+			&:not(:first-child) {
+				i {
+					font-size: 12px;
+					justify-content: center;
+					width: 12px;
+					margin-top: 1px;
+					margin-inline-end: 0;
+				}
+			}
+			a {
+				color: var(--tj-color-dark-1);
+				&:hover {
+					color: var(--tj-color-theme-primary);
+				}
+			}
 		}
 	}
 }
+.tj-shop-page-header {
+	padding: 25px 0;
+	border-top: 1px dashed var(--tj-color-border-1);
+}
+
 /* !END: Page Header CSS */

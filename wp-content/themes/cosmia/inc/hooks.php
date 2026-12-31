@@ -15,8 +15,8 @@ if (! defined('ABSPATH')) {
 /**
  * TJN Page Header Function
  */
-add_action('tjn_page_header', 'tjn_page_header_function');
-function tjn_page_header_function() {
+add_action('tjn_page_header', 'tjn_render_page_header');
+function tjn_render_page_header() {
   $page_header_class = '';
   $page_header_show  = 1;
 

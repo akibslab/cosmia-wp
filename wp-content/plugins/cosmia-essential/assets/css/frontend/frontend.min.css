@@ -1991,171 +1991,128 @@ START: Offcanvas CSS
 /**----------------------------------------
 START: Page Header CSS
 ----------------------------------------*/
-.absolute-header .tjn-page-header {
-  padding-top: 300px;
-}
-@media only screen and (min-width: 1400px) and (max-width: 1599px), only screen and (min-width: 1200px) and (max-width: 1399px) {
-  .absolute-header .tjn-page-header {
-    padding-top: 280px;
-  }
-}
-@media only screen and (min-width: 992px) and (max-width: 1199px) {
-  .absolute-header .tjn-page-header {
-    padding-top: 260px;
-  }
-}
-@media only screen and (min-width: 768px) and (max-width: 991px) {
-  .absolute-header .tjn-page-header {
-    padding-top: 240px;
-  }
-}
-@media only screen and (min-width: 576px) and (max-width: 767px), only screen and (max-width: 575px) {
-  .absolute-header .tjn-page-header {
-    padding-top: 220px;
-  }
-}
-
-.tjn-page-header {
-  position: relative;
-  z-index: 1;
-  padding-top: 200px;
-  padding-bottom: 200px;
-  background-color: var(--tj-color-theme-bg-primary);
-  background-size: cover;
+.tj-page-header {
+  padding-top: 195px;
+  padding-bottom: 195px;
   background-position: center;
+  background-size: cover;
   background-repeat: no-repeat;
-}
-.tjn-page-header::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(6, 61, 47, 0.8);
-  z-index: -1;
-  pointer-events: none;
-}
-.tjn-page-header .left_shape {
-  position: absolute;
-  inset-inline-start: 0;
-  bottom: 0;
-  pointer-events: none;
-}
-@media only screen and (min-width: 1400px) and (max-width: 1599px), only screen and (min-width: 1200px) and (max-width: 1399px) {
-  .tjn-page-header {
-    padding-top: 180px;
-    padding-bottom: 180px;
-  }
-}
-@media only screen and (min-width: 992px) and (max-width: 1199px) {
-  .tjn-page-header {
-    padding-top: 160px;
-    padding-bottom: 160px;
-  }
-  .tjn-page-header .left_shape {
-    max-width: 400px;
-  }
-}
-@media only screen and (min-width: 768px) and (max-width: 991px) {
-  .tjn-page-header {
-    padding-top: 140px;
-    padding-bottom: 140px;
-  }
-  .tjn-page-header .left_shape {
-    max-width: 300px;
-  }
-}
-@media only screen and (min-width: 576px) and (max-width: 767px), only screen and (max-width: 575px) {
-  .tjn-page-header {
-    padding-top: 120px;
-    padding-bottom: 120px;
-  }
-  .tjn-page-header .left_shape {
-    max-width: 250px;
-  }
-}
-.tjn_page_header_content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.tjn_page_header_content .page_title {
-  font-weight: var(--tj-fw-bold);
-  font-size: 90px;
-  line-height: 1.1;
-  color: var(--tj-color-common-white);
-  margin: 0;
-}
-.tjn_page_header_content .tjn_breadcrumbs {
-  margin-top: 20px;
+  background-color: var(--tj-color-theme-bg-dark);
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
 }
 @media only screen and (min-width: 1400px) and (max-width: 1599px) {
-  .tjn_page_header_content .page_title {
-    font-size: 84px;
+  .tj-page-header {
+    padding: 150px 0;
   }
 }
 @media only screen and (min-width: 1200px) and (max-width: 1399px) {
-  .tjn_page_header_content .page_title {
-    font-size: 70px;
+  .tj-page-header {
+    padding: 120px 0;
   }
 }
 @media only screen and (min-width: 992px) and (max-width: 1199px) {
-  .tjn_page_header_content .page_title {
-    font-size: 65px;
+  .tj-page-header {
+    padding: 100px 0;
   }
 }
 @media only screen and (min-width: 768px) and (max-width: 991px) {
-  .tjn_page_header_content .page_title {
-    font-size: 60px;
+  .tj-page-header {
+    padding: 80px 0;
   }
 }
-@media only screen and (min-width: 576px) and (max-width: 767px) {
-  .tjn_page_header_content .page_title {
-    font-size: 55px;
+@media only screen and (min-width: 576px) and (max-width: 767px), only screen and (max-width: 575px) {
+  .tj-page-header {
+    padding: 60px 0;
   }
 }
-@media only screen and (max-width: 575px) {
-  .tjn_page_header_content .page_title {
-    font-size: 45px;
-  }
-  .tjn_page_header_content .tjn_breadcrumbs {
-    margin-top: 15px;
+.tj-page-header-content {
+  position: relative;
+  z-index: 2;
+}
+.tj-page-header .tj-page-link {
+  margin-bottom: 30px;
+}
+@media only screen and (min-width: 768px) and (max-width: 991px), only screen and (max-width: 575px), only screen and (min-width: 576px) and (max-width: 767px) {
+  .tj-page-header .tj-page-link {
+    margin-bottom: 20px;
   }
 }
-.tjn_breadcrumbs {
-  display: inline-flex;
-  font-weight: var(--tj-fw-bold);
-  font-size: 20px;
-  line-height: 1.1;
-  color: var(--tj-color-common-white);
-  padding: 16px 30px;
-  background-color: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(15px);
-  border-radius: 10px;
+.tj-page-header .tj-page-link span {
+  color: var(--tj-color-light-1);
 }
-.tjn_breadcrumbs > span {
+.tj-page-header .tj-page-link span i {
+  color: var(--tj-color-light-1);
+}
+.tj-page-header .tj-page-link span a {
+  color: var(--tj-color-light-1);
+}
+.tj-page-header .tj-page-link span a:hover {
+  color: var(--tj-color-theme-primary);
+}
+.tj-page-title {
+  font-size: 56px;
+  line-height: 1.17;
+  color: var(--tj-color-light-1);
+  margin-bottom: 0;
+}
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+  .tj-page-title {
+    font-size: 46px;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+  .tj-page-title {
+    font-size: 38px;
+  }
+}
+@media only screen and (max-width: 575px), only screen and (min-width: 576px) and (max-width: 767px) {
+  .tj-page-title {
+    font-size: 34px;
+  }
+}
+.tj-page-link {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  position: relative;
+  z-index: 2;
 }
-.tjn_breadcrumbs a {
-  color: inherit;
+.tj-page-link span {
+  color: var(--tj-color-dark-1);
+  font-size: 16px;
+  font-weight: var(--tj-fw-medium);
+  position: relative;
+  display: inline-block;
+  line-height: 1;
 }
-.tjn_breadcrumbs a:hover {
+.tj-page-link span i {
+  display: inline-flex;
+  line-height: 1;
+  font-size: 16px;
+  color: var(--tj-color-dark-1);
+  margin-inline-end: -1px;
+}
+.tj-page-link span:not(:first-child) i {
+  font-size: 12px;
+  justify-content: center;
+  width: 12px;
+  margin-top: 1px;
+  margin-inline-end: 0;
+}
+.tj-page-link span a {
+  color: var(--tj-color-dark-1);
+}
+.tj-page-link span a:hover {
   color: var(--tj-color-theme-primary);
 }
-@media only screen and (min-width: 576px) and (max-width: 767px) {
-  .tjn_breadcrumbs {
-    font-size: 18px;
-  }
-}
-@media only screen and (max-width: 575px) {
-  .tjn_breadcrumbs {
-    font-size: 16px;
-  }
+
+.tj-shop-page-header {
+  padding: 25px 0;
+  border-top: 1px dashed var(--tj-color-border-1);
 }
 
 /* !END: Page Header CSS */

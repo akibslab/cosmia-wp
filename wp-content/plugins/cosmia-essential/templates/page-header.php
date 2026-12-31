@@ -118,16 +118,16 @@ if (!empty($tjnPageHeader)):
     $tjnPageHeaderNavigation = tjn_option("tjn_page_header_navigation", 0);
 ?>
     <!-- start: Page Header -->
-    <div class="tjn-page-header <?php echo esc_attr($page_header_class); ?>" <?php echo esc_attr($bgImage); ?>>
+    <div class="tj-page-header <?php echo esc_attr($page_header_class); ?>" <?php echo esc_attr($bgImage); ?>>
       <div class="container">
         <div class="row">
-          <div class="col">
-            <div class="tjn_page_header_content">
-              <h1 class="page_title"><?php echo tjn_kses($title); ?></h1>
-
+          <div class="col-lg-12">
+            <div class="tj-page-header-content text-center">
               <?php if (!empty($tjnPageHeaderNavigation)) {
-                do_action('tjn_breadcrumbs');
-              } ?>
+                do_action('tjn_cosmia_render_breadcrumbs');
+              }; ?>
+
+              <h1 class="tj-page-title"><?php echo tjn_kses($title); ?></h1>
             </div>
           </div>
         </div>
