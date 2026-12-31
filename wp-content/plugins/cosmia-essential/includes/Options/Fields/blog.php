@@ -61,17 +61,17 @@ Redux::set_section('cosmia_options', [
       'options' => [
         'left-sidebar' => [
           'alt' => esc_html__('Left Sidebar', 'cosmia-essential'),
-          'img' => COSMIA_ESSENTIAL_IMAGE_URL . 'admin/left-sidebar.svg',
+          'img' => COSMIA_ESSENTIAL_IMAGE_URL . 'admin/left-sidebar.png',
           'title' => esc_html__('Left Sidebar', 'cosmia-essential'),
         ],
         'right-sidebar' => [
           'alt' => esc_html__('Right Sidebar', 'cosmia-essential'),
-          'img' => COSMIA_ESSENTIAL_IMAGE_URL . 'admin/right-sidebar.svg',
+          'img' => COSMIA_ESSENTIAL_IMAGE_URL . 'admin/right-sidebar.png',
           'title' => esc_html__('Right Sidebar', 'cosmia-essential'),
         ],
         'no-sidebar' => [
           'alt' => esc_html__('No Sidebar', 'cosmia-essential'),
-          'img' => COSMIA_ESSENTIAL_IMAGE_URL . 'admin/no-sidebar.svg',
+          'img' => COSMIA_ESSENTIAL_IMAGE_URL . 'admin/no-sidebar.png',
           'title' => esc_html__('No Sidebar', 'cosmia-essential'),
         ],
       ],

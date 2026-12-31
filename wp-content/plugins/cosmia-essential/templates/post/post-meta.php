@@ -20,41 +20,40 @@ $tjnBlogCategory = tjn_option("tjn_blog_category", 1);
 if (!empty($tjnBlogAuthor || $tjnBlogDate || $tjnBlogComment || $tjnBlogCategory)):
 ?>
   <div class="tjn_post_meta entry-meta">
-    <?php if (!empty($tjnBlogAuthor)):
-      global $post;
+    <?php if (! empty($tjnBlogAuthor)) :
       $author_id = get_the_author_meta('ID');
-      $name = get_the_author() ? get_the_author() : get_the_author_meta('display_name', $author_id);
-    ?>
+      $name      = get_the_author() ? get_the_author() : get_the_author_meta('display_name', $author_id);  ?>
       <div class="meta">
-        <i class="tjni-author"></i>
-        <span class="meta_text">
-          <?php printf("%s <a href='%s'>%s</a>", esc_html__('By', 'cosmia-essential'), esc_url(get_author_posts_url($author_id)),  $name) ?>
+        <?php echo get_avatar($author_id, 40, '', esc_attr($name)); ?>
+        <span>
+          <?php printf(
+            /* translators: 1: "By" label, 2: Author archive URL, 3: Author display name */
+            '%1$s <a href="%2$s">%3$s</a>',
+            esc_html__('By', 'cosmia-essential'),
+            esc_url(get_author_posts_url($author_id)),
+            esc_html($name)
+          ); ?>
         </span>
       </div>
     <?php endif; ?>
 
     <?php if (!empty($tjnBlogCategory) && ! empty($categories) && ! is_wp_error($categories)):  ?>
       <div class="meta">
-        <i class="tjni-file"></i>
-        <span class="meta_text">
-          <a href="<?php echo esc_url(get_category_link($categories[0]->term_id)); ?>">
-            <?php echo esc_html($categories[0]->name); ?>
-          </a>
-        </span>
+        <a class="blog-category" href="<?php echo esc_url(get_category_link($categories[0]->term_id)); ?>">
+          <?php echo esc_html($categories[0]->name); ?>
+        </a>
       </div>
     <?php endif; ?>
 
     <?php if (!empty($tjnBlogDate)): ?>
       <div class="meta">
-        <i class="tjni-calendar"></i>
-        <span class="meta_text"><?php the_time(get_option('date_format')); ?></span>
+        <span><?php the_time(get_option('date_format')); ?></span>
       </div>
     <?php endif; ?>
 
     <?php if (!empty($tjnBlogComment)): ?>
       <div class="meta">
-        <i class="tjni-comments"></i>
-        <span class="meta_text"><a href="<?php comments_link(); ?>"><?php comments_number(); ?></a></span>
+        <span><?php comments_number(); ?></span>
       </div>
     <?php endif; ?>
   </div>

@@ -58,7 +58,7 @@ class Theme_Hooks {
 
     add_action('tjn_cosmia_render_footer', [$this, 'render_footer']);
 
-    add_action('tjn_cosmia_render_archive', [$this, 'tjn_render_archive']);
+    add_action('tjn_cosmia_render_archive', [$this, 'render_archive']);
 
     add_action('tjn_cosmia_render_single', [$this, 'tjn_render_single']);
 
@@ -68,19 +68,19 @@ class Theme_Hooks {
 
     add_action('tjn_cosmia_render_page_header', [$this, 'render_page_header']);
 
-    add_action('tjn_cosmia_content_main', [$this, 'tjn_content_main']);
+    add_action('tjn_cosmia_render_content_main', [$this, 'render_content_main']);
 
-    add_action('tjn_cosmia_post_content', [$this, 'tjn_post_content']);
+    add_action('tjn_cosmia_render_post_content', [$this, 'render_post_content']);
 
-    add_action('tjn_cosmia_post_content_none', [$this, 'tjn_post_content_none']);
+    add_action('tjn_cosmia_render_post_content_none', [$this, 'render_post_content_none']);
 
-    add_action('tjn_cosmia_post_content_page', [$this, 'tjn_post_content_page']);
+    add_action('tjn_cosmia_render_post_content_page', [$this, 'render_post_content_page']);
 
     add_action('tjn_cosmia_search_form', [$this, 'tjn_search_form']);
 
-    add_action('tjn_cosmia_post_meta', [$this, 'tjn_post_meta']);
+    add_action('tjn_cosmia_render_post_meta', [$this, 'render_post_meta']);
 
-    add_action('tjn_cosmia_post_button', [$this, 'tjn_post_button']);
+    add_action('tjn_cosmia_render_post_button', [$this, 'render_post_button']);
 
     add_action('tjn_cosmia_post_tags_share', [$this, 'tjn_post_tags_share']);
 
@@ -235,7 +235,7 @@ class Theme_Hooks {
   /**
    * Render archive
    */
-  public static function tjn_render_archive() {
+  public static function render_archive() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'archive.php';
   }
 
@@ -270,28 +270,28 @@ class Theme_Hooks {
   /**
    * Render content main
    */
-  public static function tjn_content_main() {
+  public static function render_content_main() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'layout/content-main.php';
   }
 
   /**
    * Render post content
    */
-  public static function tjn_post_content() {
+  public static function render_post_content() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'content.php';
   }
 
   /**
    * Render post content none
    */
-  public static function tjn_post_content_none() {
+  public static function render_post_content_none() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'content-none.php';
   }
 
   /**
    * Render post content
    */
-  public static function tjn_post_content_page() {
+  public static function render_post_content_page() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'content-page.php';
   }
 
@@ -305,14 +305,14 @@ class Theme_Hooks {
   /**
    * Render post meta
    */
-  public static function tjn_post_meta() {
+  public static function render_post_meta() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'post/post-meta.php';
   }
 
   /**
    * Render post button
    */
-  public static function tjn_post_button() {
+  public static function render_post_button() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'post/post-button.php';
   }
 

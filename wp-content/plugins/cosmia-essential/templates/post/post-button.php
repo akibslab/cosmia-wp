@@ -15,8 +15,8 @@ $tjnBlogButtonText = tjn_option("tjn_blog_button_text", esc_html__('Read More', 
 ?>
 
 <?php if (!empty($tjnBlogButton)): ?>
-  <a href="<?php the_permalink(get_the_ID()); ?>" class="post_btn tjn-btn-text-inline">
-    <span class="btn_text"><span><?php echo esc_html($tjnBlogButtonText); ?></span></span>
-    <span class="btn_icon"><i class="tjni-arrow-right"></i></span>
+  <a href="<?php the_permalink(get_the_ID()); ?>" class="tjn_post_btn tj-btn small">
+    <span class="btn-text"><span><?php echo esc_html($tjnBlogButtonText); ?></span></span>
+    <span class="btn-icon"><i class="tji-arrow-right"></i></span>
   </a>
 <?php endif; ?>

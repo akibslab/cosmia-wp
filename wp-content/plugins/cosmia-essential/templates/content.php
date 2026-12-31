@@ -22,8 +22,8 @@ if (is_single()): ?>
 
   <div class="tjn_post_details_content">
     <!-- entry-meta -->
-    <?php if (has_action('tjn_cosmia_post_meta')) {
-      do_action('tjn_cosmia_post_meta');
+    <?php if (has_action('tjn_cosmia_render_post_meta')) {
+      do_action('tjn_cosmia_render_post_meta');
     } else {
       get_template_part('template-parts/blog/post-meta');
     }; ?>
@@ -54,28 +54,27 @@ if (is_single()): ?>
       </div>
     <?php endif; ?>
 
-    <div class="tjn_post_content">
-
+    <div class="tjn_post_content tj_wpost_content">
       <!-- entry-meta -->
-      <?php if (has_action('tjn_cosmia_post_meta')) {
-        do_action('tjn_cosmia_post_meta');
+      <?php if (has_action('tjn_cosmia_render_post_meta')) {
+        do_action('tjn_cosmia_render_post_meta');
       } else {
         get_template_part('template-parts/blog/post-meta');
       }; ?>
 
       <!-- entry title -->
-      <?php the_title('<h2 class="post_title entry-title"><a href="' . esc_url(get_permalink()) . '" rel="bookmark">', '</a></h2>'); ?>
+      <?php the_title('<h2 class="tjn_post_title entry-title"><a href="' . esc_url(get_permalink()) . '" rel="bookmark">', '</a></h2>'); ?>
 
       <?php if (get_the_excerpt(get_the_ID())): ?>
         <!-- post excerpt -->
-        <div class="post_excerpt">
+        <div class="tjn_post_excerpt">
           <?php echo wp_trim_words(get_the_excerpt(get_the_ID()), 40, '...'); ?>
         </div>
       <?php endif; ?>
 
       <!-- post btn -->
-      <?php if (has_action('tjn_cosmia_post_button')) {
-        do_action('tjn_cosmia_post_button');
+      <?php if (has_action('tjn_cosmia_render_post_button')) {
+        do_action('tjn_cosmia_render_post_button');
       } else {
         get_template_part('template-parts/blog/post-btn');
       }; ?>

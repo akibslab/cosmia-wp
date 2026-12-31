@@ -8,40 +8,82 @@ START: Sidebar CSS
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 30px;
+		padding-inline-start: 30px;
+
+		&.left-sidebar {
+			padding-inline-start: 0;
+			padding-inline-end: 30px;
+		}
+
+		@media #{$xl, $lg, $md, $sm, $xs} {
+			padding-inline-start: 0;
+
+			&.left-sidebar {
+				padding-inline-end: 0;
+			}
+		}
+
+		.tjn_sidebar_widget {
+			margin-bottom: 30px;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
 
 		&_widget {
+			background-color: var(--tj-color-theme-bg-light-1);
+			padding: 30px 30px 35px;
 			position: relative;
-			width: 100%;
-			padding: 40px 35px;
-			border: 1px solid var(--tj-color-border-1);
-			border-radius: 10px;
+			border-radius: 0;
+
+			@media #{$lg, $xs} {
+				padding: 25px 15px;
+			}
 
 			.wp-block-heading,
 			.wp-block-search__label,
 			.wp-block-categories__label,
 			.wp-block-archives__label,
 			.sidebar_title {
-				font-family: var(--tj-ff-heading);
-				font-weight: var(--tj-fw-bold);
-				font-size: 24px;
-				line-height: 1.2;
 				color: var(--tj-color-heading-primary);
-				margin-bottom: 30px;
+				font-family: var(--tj-ff-body);
+				font-size: 20px;
+				font-weight: var(--tj-fw-medium);
+				letter-spacing: -0.015em;
+				position: relative;
+				margin-bottom: 25px;
+				line-height: 1;
+				z-index: 1;
+				display: block;
+				padding-inline-start: 10px;
+				position: relative;
+				&::before {
+					content: "";
+					position: absolute;
+					inset-inline-start: 0;
+					bottom: 2px;
+					border-inline-start: 3px solid var(--tj-color-theme-primary);
+					height: 14px;
+				}
+			}
+
+			&:has(.tj_widget_promotion) {
+				padding: 0;
 			}
 
 			.nice-select {
-				border-color: var(--tj-color-border-1);
+				border-color: var(--tj-color-dark-1);
 
 				.list {
 					li:not(.selected):hover {
-						color: var(--tj-color-theme-secondary);
+						color: var(--tj-color-theme-primary);
 					}
 				}
 			}
 
 			.wp-block-search__button {
-				color: var(--tj-color-theme-secondary);
+				color: var(--tj-color-theme-primary);
 			}
 
 			.wp-block-latest-comments,
@@ -55,41 +97,22 @@ START: Sidebar CSS
 				li {
 					a {
 						&:hover {
-							color: var(--tj-color-theme-secondary);
+							color: var(--tj-color-theme-primary);
 						}
 					}
 				}
 			}
 			.wp-block-latest-comments {
 				.wp-block-latest-comments__comment-author {
-					color: var(--tj-color-theme-secondary);
+					color: var(--tj-color-theme-primary);
 				}
 			}
 		}
 
-		@media #{$lg, $md, $sm} {
-			&_widget {
-				padding: 35px 25px;
-			}
-		}
-		@media #{$xs} {
-			&_widget {
-				padding: 30px 20px;
-
-				.wp-block-heading,
-				.wp-block-search__label,
-				.wp-block-categories__label,
-				.wp-block-archives__label,
-				.sidebar_title {
-					font-size: 22px;
-					margin-bottom: 25px;
-				}
-			}
-		}
 		@media #{$md, $sm, $xs} {
 			border-top: 1px solid var(--tj-color-border-1);
-			padding-top: 51px;
-			margin-top: 50px;
+			padding-top: 61px;
+			margin-top: 60px;
 		}
 	}
 

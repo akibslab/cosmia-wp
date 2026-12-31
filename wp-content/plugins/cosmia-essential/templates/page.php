@@ -34,16 +34,16 @@ do_action('tjn_before_main_content'); // Before Main Content
               while (have_posts()) {
                 the_post();
 
-                if (has_action('tjn_cosmia_post_content_page')) {
-                  do_action('tjn_cosmia_post_content_page');
+                if (has_action('tjn_cosmia_render_post_content_page')) {
+                  do_action('tjn_cosmia_render_post_content_page');
                 } else {
                   get_template_part('template-parts/content', 'page');
                 }
               }
               wp_reset_query();
             } else {
-              if (has_action('tjn_cosmia_post_content_none')) {
-                do_action('tjn_cosmia_post_content_none');
+              if (has_action('tjn_cosmia_render_post_content_none')) {
+                do_action('tjn_cosmia_render_post_content_none');
               } else {
                 get_template_part('template-parts/content', 'none');
               }

@@ -23,7 +23,7 @@ Redux::set_section('cosmia_options', [
       'title'    => esc_html__('Body Background Color', 'cosmia-essential'),
       'subtitle' => esc_html__('Set the body background color for the site.', 'cosmia-essential'),
       'desc' => esc_html__('Select the body background color', 'cosmia-essential'),
-      'default'  => '#ffffff',
+      'color_alpha' => true,
       'transparent' => false,
     ],
     [

@@ -17,7 +17,7 @@ do_action('tjn_before_main_content'); // Before Main Content
 
   <?php do_action('tjn_cosmia_render_page_header'); // page header
 
-  do_action('tjn_cosmia_content_main');
+  do_action('tjn_cosmia_render_content_main');
   ?>
 
 </main> <!-- #content -->

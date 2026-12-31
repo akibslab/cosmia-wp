@@ -39,8 +39,8 @@ do_action('tjn_before_main_content'); // Before Main Content
               the_post();
 
               // content
-              if (has_action('tjn_cosmia_post_content')) {
-                do_action('tjn_cosmia_post_content');
+              if (has_action('tjn_cosmia_render_post_content')) {
+                do_action('tjn_cosmia_render_post_content');
               } else {
                 get_template_part('template-parts/content', get_post_format());
               }
