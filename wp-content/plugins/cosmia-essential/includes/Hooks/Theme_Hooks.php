@@ -60,7 +60,7 @@ class Theme_Hooks {
 
     add_action('tjn_cosmia_render_archive', [$this, 'render_archive']);
 
-    add_action('tjn_cosmia_render_single', [$this, 'tjn_render_single']);
+    add_action('tjn_cosmia_render_single', [$this, 'render_single']);
 
     add_action('tjn_cosmia_render_page', [$this, 'tjn_render_page']);
 
@@ -82,7 +82,7 @@ class Theme_Hooks {
 
     add_action('tjn_cosmia_render_post_button', [$this, 'render_post_button']);
 
-    add_action('tjn_cosmia_post_tags_share', [$this, 'tjn_post_tags_share']);
+    add_action('tjn_cosmia_render_post_tags_share', [$this, 'render_post_tags_share']);
 
     add_action('tjn_cosmia_post_navigation', [$this, 'tjn_post_navigation']);
 
@@ -242,7 +242,7 @@ class Theme_Hooks {
   /**
    * Render single
    */
-  public static function tjn_render_single() {
+  public static function render_single() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'single.php';
   }
 
@@ -319,7 +319,7 @@ class Theme_Hooks {
   /**
    * Render post tags share
    */
-  public static function tjn_post_tags_share() {
+  public static function render_post_tags_share() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'post/post-tags-share.php';
   }
 

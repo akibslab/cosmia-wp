@@ -13,14 +13,14 @@ if (! defined('ABSPATH')) {
 
 if (is_single()): ?>
 
-  <?php if (has_post_thumbnail()): ?>
-    <!-- post thumbnail -->
-    <div class="tjn_post_thumbnail">
-      <?php the_post_thumbnail('full', ['class' => 'img-responsive']); ?>
-    </div>
-  <?php endif; ?>
+  <div class="tjn_post_singular">
+    <?php if (has_post_thumbnail()): ?>
+      <!-- post thumbnail -->
+      <div class="tjn_post_thumbnail">
+        <?php the_post_thumbnail('full', ['class' => 'img-responsive']); ?>
+      </div>
+    <?php endif; ?>
 
-  <div class="tjn_post_details_content">
     <!-- entry-meta -->
     <?php if (has_action('tjn_cosmia_render_post_meta')) {
       do_action('tjn_cosmia_render_post_meta');
@@ -28,16 +28,21 @@ if (is_single()): ?>
       get_template_part('template-parts/blog/post-meta');
     }; ?>
 
-    <?php the_content(); ?>
+    <!-- entry title -->
+    <?php the_title('<h2 class="tjn_post_title entry-title">', '</h2>'); ?>
 
-    <?php wp_link_pages([
-      'before'      => '<div class="tjn-page__links"> <span class="tjn-page-links__title">' . esc_html__('Pages:', 'cosmia-essential') . '</span>',
-      'after'       => '</div>',
-      'link_before' => '<span>',
-      'link_after'  => '</span>',
-      'pagelink'    => '<span class="screen-reader-text">' . esc_html__('Page', 'cosmia-essential') . ' </span>%',
-      'separator'   => '<span class="screen-reader-text"> </span>',
-    ]); ?>
+    <div class="tjn_post_details_content">
+      <?php the_content(); ?>
+
+      <?php wp_link_pages([
+        'before'      => '<div class="tjn-page__links"> <span class="tjn-page-links__title">' . esc_html__('Pages:', 'cosmia-essential') . '</span>',
+        'after'       => '</div>',
+        'link_before' => '<span>',
+        'link_after'  => '</span>',
+        'pagelink'    => '<span class="screen-reader-text">' . esc_html__('Page', 'cosmia-essential') . ' </span>%',
+        'separator'   => '<span class="screen-reader-text"> </span>',
+      ]); ?>
+    </div>
   </div>
 
 <?php else: ?>

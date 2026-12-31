@@ -27,7 +27,7 @@ do_action('tjn_before_main_content'); // Before Main Content
   <?php do_action('tjn_cosmia_render_page_header'); // page header
   ?>
 
-  <section class="tjn-post-details section-padding">
+  <section class="tjn-post-details tj-gap">
     <div class="container">
       <div class="row <?php echo esc_attr($tjnSidebarPosition); ?>">
         <!-- post details content -->
@@ -47,8 +47,8 @@ do_action('tjn_before_main_content'); // Before Main Content
 
               if (has_tag() && !empty($tjnBlogTags) || !empty($tjnBlogSingleSocials)) {
                 // post tags & share icons
-                if (has_action('tjn_cosmia_post_tags_share')) {
-                  do_action('tjn_cosmia_post_tags_share');
+                if (has_action('tjn_cosmia_render_post_tags_share')) {
+                  do_action('tjn_cosmia_render_post_tags_share');
                 } else {
                   // post tags
                   get_template_part('template-parts/blog/post-tags');
