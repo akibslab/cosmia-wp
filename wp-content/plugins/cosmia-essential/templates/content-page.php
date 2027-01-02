@@ -6,14 +6,14 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 ?>
 
 <!-- post-<?php the_ID(); ?> -->
 <div id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-  <?php if (has_post_thumbnail(get_the_ID())) : ?>
+  <?php if (has_post_thumbnail(get_the_ID())): ?>
     <!-- page thumbnail -->
     <div class="tjn_post_thumbnail">
       <?php the_post_thumbnail('full', ['class' => 'img-responsive']); ?>
@@ -35,7 +35,7 @@ if (! defined('ABSPATH')) {
     ]); ?>
   </div>
 
-  <?php if (comments_open() || get_comments_number()) :
+  <?php if (comments_open() || get_comments_number()):
     comments_template();
   endif; ?>
 </div> <!-- !post-<?php the_ID(); ?> -->

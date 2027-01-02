@@ -8,11 +8,9 @@
 
 namespace ThemeJunction\Cosmia\Import;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
-
-use TJN_Admin;
 
 class Demo_Importer {
 
@@ -22,7 +20,6 @@ class Demo_Importer {
    * @var Core
    */
   private static $instance = null;
-
 
   /**
    * Get instance.
@@ -69,7 +66,7 @@ class Demo_Importer {
     $contents_demo   = $base . 'contents-demo.xml';
     $widget_settings = $base . 'widget-settings.wie';
     $customizer_data = $base . 'customizer-data.dat';
-    $redux_options = $base . 'redux-options.json';
+    $redux_options   = $base . 'redux-options.json';
 
     return [
       // Home 1 Setup
@@ -171,7 +168,6 @@ class Demo_Importer {
     flush_rewrite_rules();
   }
 
-
   /**
    * Assign Elementor kit data.
    */
@@ -188,7 +184,6 @@ class Demo_Importer {
     }
   }
 
-
   /**
    * Customize admin page settings for demo import
    */
@@ -202,7 +197,6 @@ class Demo_Importer {
     return $default_settings;
   }
 
-
   /**
    * Customize confirmation popup options
    */
@@ -215,7 +209,6 @@ class Demo_Importer {
       'modal'       => true,
     ]);
   }
-
 
   /**
    * Customize intro content on importer page

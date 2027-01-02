@@ -8,10 +8,9 @@
 
 namespace ThemeJunction\Cosmia\Hooks;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
-
 
 class Theme_Hooks {
 
@@ -21,7 +20,6 @@ class Theme_Hooks {
    * @var Core
    */
   private static $instance = null;
-
 
   /**
    * Get instance.
@@ -46,11 +44,11 @@ class Theme_Hooks {
    * Initialize hooks.
    */
   private function init_hooks() {
-    add_action('wp_body_open', [$this, 'tjn_preloader']);
+    add_action('wp_body_open', [$this, 'render_preloader']);
 
-    add_action('wp_footer', [$this, 'tjn_back_to_top']);
+    add_action('wp_footer', [$this, 'render_back_to_top']);
 
-    add_action('wp_footer', [$this, 'tjn_custom_cursor']);
+    add_action('wp_footer', [$this, 'render_custom_cursor']);
 
     add_action('tjn_cosmia_render_breadcrumbs', [$this, 'render_breadcrumbs']);
 
@@ -88,38 +86,38 @@ class Theme_Hooks {
 
     add_action('tjn_cosmia_render_post_comments', [$this, 'render_post_comments']);
 
-    add_action('tjn_cosmia_brand_logo', [$this, 'tjn_brand_logo']);
+    add_action('tjn_cosmia_render_brand_logo', [$this, 'render_brand_logo']);
 
-    add_action('wp_head', [$this, 'tjn_favicon_icon']);
+    add_action('wp_head', [$this, 'render_favicon_icon']);
 
-    add_action('elementor/page_templates/header-footer/before_content', [$this, 'tjn_content_open']);
+    add_action('elementor/page_templates/header-footer/before_content', [$this, 'render_content_open']);
 
-    add_action('elementor/page_templates/header-footer/after_content', [$this, 'tjn_content_close']);
+    add_action('elementor/page_templates/header-footer/after_content', [$this, 'render_content_close']);
 
-    add_action('elementor/page_templates/canvas/before_content', [$this, 'tjn_content_open']);
+    add_action('elementor/page_templates/canvas/before_content', [$this, 'render_content_open']);
 
-    add_action('elementor/page_templates/canvas/after_content', [$this, 'tjn_content_close']);
+    add_action('elementor/page_templates/canvas/after_content', [$this, 'render_content_close']);
 
-    add_action('tjn_before_main_content', [$this, 'tjn_smooth_wrapper_open']);
-    add_action('elementor/page_templates/header-footer/before_content', [$this, 'tjn_smooth_wrapper_open'], 5);
-    add_action('elementor/page_templates/canvas/before_content', [$this, 'tjn_smooth_wrapper_open'], 5);
+    add_action('tjn_cosmia_render_before_main_content', [$this, 'render_smooth_wrapper_open']);
+    add_action('elementor/page_templates/header-footer/before_content', [$this, 'render_smooth_wrapper_open'], 5);
+    add_action('elementor/page_templates/canvas/before_content', [$this, 'render_smooth_wrapper_open'], 5);
 
-    add_action('wp_footer', [$this, 'tjn_smooth_wrapper_close'], -1);
+    add_action('wp_footer', [$this, 'render_smooth_wrapper_close'], -1);
 
-    add_filter('body_class', [$this, 'tjn_body_classes']);
+    add_filter('body_class', [$this, 'render_body_classes']);
 
-    add_action('tjn_cosmia_feedback', [$this, 'tjn_feedback']);
+    add_action('tjn_cosmia_render_feedback', [$this, 'render_feedback']);
 
     if (!is_admin()) {
-      add_action('wp_head', [$this, 'tjn_header_scripts']);
-      add_action('wp_footer', [$this, 'tjn_footer_scripts'], 100);
+      add_action('wp_head', [$this, 'render_header_scripts']);
+      add_action('wp_footer', [$this, 'render_footer_scripts'], 100);
     }
   }
 
   /**
    * Preloader
    */
-  public function tjn_preloader() {
+  public function render_preloader() {
     $tjnPreloader  = tjn_option('tjn_preloader', 0);
     $tjnLoaderLogo = tjn_option('tjn_preloader_logo', COSMIA_ESSENTIAL_IMAGE_URL . 'logos/loader.svg', 'url');
 
@@ -143,9 +141,9 @@ class Theme_Hooks {
   /**
    * Back To Top
    */
-  public function tjn_back_to_top() {
+  public function render_back_to_top() {
 
-    $tjnScrollToTop  = tjn_option('tjn_scroll_to_top', 0);
+    $tjnScrollToTop = tjn_option('tjn_scroll_to_top', 0);
     $tjnCosmiaToTop = !empty($tjnScrollToTop) ? "" : "d-none";
     ?>
     <!-- start: Back To Top -->
@@ -161,9 +159,9 @@ class Theme_Hooks {
   /**
    * Custom Cursor
    */
-  public function tjn_custom_cursor() {
+  public function render_custom_cursor() {
 
-    $tjnCustomCursor  = tjn_option('tjn_custom_cursor', 0);
+    $tjnCustomCursor = tjn_option('tjn_custom_cursor', 0);
 
     if (!empty($tjnCustomCursor)): ?>
       <!-- Magic Cursor -->
@@ -189,7 +187,9 @@ class Theme_Hooks {
 
     $items = tjn_get_breadcrumbs();
 
-    if (empty($items)) return;
+    if (empty($items)) {
+      return;
+    }
 
     echo '<' . esc_attr($args['tag']) . ' class="' . esc_attr($args['class']) . '">';
     echo '<span><i class="tji-home"></i></span>';
@@ -340,7 +340,7 @@ class Theme_Hooks {
   /**
    * Branding Logo
    */
-  public function tjn_brand_logo() {
+  public function render_brand_logo() {
     // Get the brand logo with a default fallback
     $tjnBrandLogo = tjn_option('tjn_brand_logo', '', 'url');
 
@@ -358,7 +358,7 @@ class Theme_Hooks {
   /**
    * Favicon
    */
-  public function tjn_favicon_icon() {
+  public function render_favicon_icon() {
     // Check if WordPress Site Icon (Customizer > Site Identity) is set
     if (has_site_icon()) {
       return; // Exit early if native site icon is already set
@@ -366,13 +366,13 @@ class Theme_Hooks {
 
     $allowed_html_array = [
       'link' => [
-        'rel' => [],
+        'rel'   => [],
         'sizes' => [],
-        'href' => [],
+        'href'  => [],
       ],
     ];
 
-    $output = '';
+    $output     = '';
     $tjnFavicon = tjn_option('tjn_favicon', '', 'url');
 
     // Fallback Favicon
@@ -387,12 +387,12 @@ class Theme_Hooks {
   /**
    * Header custom JS
    */
-  public function tjn_header_scripts() {
+  public function render_header_scripts() {
 
     $custom_js_header = tjn_option('tjn_custom_js_header');
 
     if ($custom_js_header != '') {
-      $allowed_tags = wp_kses_allowed_html('post');
+      $allowed_tags           = wp_kses_allowed_html('post');
       $allowed_tags['script'] = [
         'type'  => true,
         'src'   => true,
@@ -406,11 +406,11 @@ class Theme_Hooks {
   /**
    * Footer custom JS
    */
-  public function tjn_footer_scripts() {
+  public function render_footer_scripts() {
     $custom_js_footer = tjn_option('tjn_custom_js_footer');
 
     if ($custom_js_footer != '') {
-      $allowed_tags = wp_kses_allowed_html('post');
+      $allowed_tags           = wp_kses_allowed_html('post');
       $allowed_tags['script'] = [
         'type'  => true,
         'src'   => true,
@@ -424,35 +424,33 @@ class Theme_Hooks {
   /**
    * Open content wrapper
    */
-  function tjn_content_open() {
+  function render_content_open() {
     echo '<div id="content" class="site-main tjn-content">';
   }
-
 
   /**
    * Close content wrapper
    */
-  function tjn_content_close() {
+  function render_content_close() {
     echo '</div>';
   }
 
   /**
    * Open smooth scroll wrapper
    */
-  function tjn_smooth_wrapper_open() {
-    $tjnSmoothScroll  = tjn_option('tjn_smooth_scroll', 0);
+  function render_smooth_wrapper_open() {
+    $tjnSmoothScroll = tjn_option('tjn_smooth_scroll', 0);
 
     if ($tjnSmoothScroll) {
       echo '<div id="smooth-wrapper"><div id="smooth-content">';
     }
   }
 
-
   /**
    * close smooth scroll wrapper
    */
-  function tjn_smooth_wrapper_close() {
-    $tjnSmoothScroll  = tjn_option('tjn_smooth_scroll', 0);
+  function render_smooth_wrapper_close() {
+    $tjnSmoothScroll = tjn_option('tjn_smooth_scroll', 0);
 
     if ($tjnSmoothScroll) {
       echo '</div></div>';
@@ -462,7 +460,7 @@ class Theme_Hooks {
   /**
    * Body Class
    */
-  public function tjn_body_classes($classes) {
+  public function render_body_classes($classes) {
     global $post;
 
     if (isset($post)) {
@@ -496,11 +494,11 @@ class Theme_Hooks {
       }
     }
 
-    $tjnHeaderTransparent  = tjn_option('tjn_header_transparent', 0);
-    $tjnHeaderSticky       = tjn_option("tjn_header_sticky", 0);
+    $tjnHeaderTransparent = tjn_option('tjn_header_transparent', 0);
+    $tjnHeaderSticky      = tjn_option("tjn_header_sticky", 0);
 
-    $classes[]    = $tjnHeaderTransparent ? 'absolute-header' : '';
-    $classes[]    = $tjnHeaderSticky ? 'sticky-header' : '';
+    $classes[] = $tjnHeaderTransparent ? 'absolute-header' : '';
+    $classes[] = $tjnHeaderSticky ? 'sticky-header' : '';
 
     return $classes;
   }
@@ -509,7 +507,7 @@ class Theme_Hooks {
    * Render feedback
    * for admin dashboard
    */
-  public static function tjn_feedback() {
+  public static function render_feedback() {
     $current_user = wp_get_current_user(); ?>
     <div class="tjn-admin-wrapper">
       <?php get_template_part('inc/admin/views/header'); ?>
@@ -569,12 +567,12 @@ class Theme_Hooks {
 
   public function tjn_cosmia_feedback() {
 
-    $headers   = [];
+    $headers      = [];
     $current_user = wp_get_current_user();
 
     $target_email   = is_email("support@themejunction.net");
     $website        = get_bloginfo('name');
-    $web_url    = get_home_url();
+    $web_url        = get_home_url();
     $sender_name    = $current_user->display_name;
     $sender_email   = sanitize_email($_POST['email']);
     $sender_email   = is_email($sender_email);
@@ -585,7 +583,7 @@ class Theme_Hooks {
     if (!wp_verify_nonce($nonce, 'tjn_feedback_security')) {
       echo json_encode([
         'success' => false,
-        'msg' => esc_html__('Invalid Nonce!', 'cosmia-essential')
+        'msg'     => esc_html__('Invalid Nonce!', 'cosmia-essential'),
       ]);
       wp_die();
     }
@@ -593,7 +591,7 @@ class Theme_Hooks {
     if (!$sender_email) {
       echo json_encode([
         'success' => false,
-        'msg' => esc_html__('Email address is Invalid!', 'cosmia-essential')
+        'msg'     => esc_html__('Email address is Invalid!', 'cosmia-essential'),
       ]);
       wp_die();
     }
@@ -601,7 +599,7 @@ class Theme_Hooks {
     if (empty($message)) {
       echo json_encode([
         'success' => false,
-        'msg' => esc_html__('Your message is empty!', 'cosmia-essential')
+        'msg'     => esc_html__('Your message is empty!', 'cosmia-essential'),
       ]);
       wp_die();
     }
@@ -610,11 +608,11 @@ class Theme_Hooks {
 
     $body = esc_html__("You have received new message from: ", 'cosmia-essential') . $sender_name . " <br/>";
 
-    if (! empty($website)) {
+    if (!empty($website)) {
       $body .= esc_html__("Website : ", 'cosmia-essential') . '<a href="' . esc_url($web_url) . '" target="_blank">' . $website . "</a><br/><br/>";
     }
 
-    if (! empty($sender_subject)) {
+    if (!empty($sender_subject)) {
       $body .= esc_html__("Subject : ", 'cosmia-essential') . $sender_subject . "<br/>";
     }
 
@@ -629,13 +627,13 @@ class Theme_Hooks {
     if (wp_mail($target_email, $subject, $body, $headers)) {
       echo json_encode([
         'success' => true,
-        'msg' => esc_html__("Thank you for your feedback!", 'cosmia-essential')
+        'msg'     => esc_html__("Thank you for your feedback!", 'cosmia-essential'),
       ]);
     } else {
       echo json_encode(
         [
           'success' => false,
-          'msg' => esc_html__("Server Error: Make sure Email function working on your server!", 'cosmia-essential')
+          'msg'     => esc_html__("Server Error: Make sure Email function working on your server!", 'cosmia-essential'),
         ]
       );
     }

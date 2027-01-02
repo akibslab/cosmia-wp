@@ -106,7 +106,7 @@ trait Post_Query_Trait {
           'authors' => esc_html__('Author', 'cosmia-essential'),
           'posts'   => esc_html__('Posts', 'cosmia-essential'),
         ],
-        'condition' => ['query_type' => 'custom'],
+        'condition'   => ['query_type' => 'custom'],
       ]
     );
     $this->add_control(
@@ -202,7 +202,7 @@ trait Post_Query_Trait {
           'authors' => esc_html__('Author', 'cosmia-essential'),
           'posts'   => esc_html__('Posts', 'cosmia-essential'),
         ],
-        'condition' => ['query_type' => 'custom'],
+        'condition'   => ['query_type' => 'custom'],
       ]
     );
     $this->add_control(
@@ -289,10 +289,10 @@ trait Post_Query_Trait {
           'default'   => [],
           'multiple'  => true,
           'options'   => [
-            'post-format-image'    => esc_html__('Image', 'cosmia-essential'),
-            'post-format-video'    => esc_html__('Video', 'cosmia-essential'),
-            'post-format-audio'    => esc_html__('Audio', 'cosmia-essential'),
-            'post-format-gallery'  => esc_html__('Gallery', 'cosmia-essential'),
+            'post-format-image'   => esc_html__('Image', 'cosmia-essential'),
+            'post-format-video'   => esc_html__('Video', 'cosmia-essential'),
+            'post-format-audio'   => esc_html__('Audio', 'cosmia-essential'),
+            'post-format-gallery' => esc_html__('Gallery', 'cosmia-essential'),
           ],
           'condition' => ['query_type' => ['custom']],
           'separator' => 'before',
@@ -369,7 +369,7 @@ trait Post_Query_Trait {
           'label_off'    => esc_html__('No', 'cosmia-essential'),
           'return_value' => 'yes',
           'default'      => 'yes',
-          'condition' => ['query_type' => ['custom']],
+          'condition'    => ['query_type' => ['custom']],
         ]
       );
     }

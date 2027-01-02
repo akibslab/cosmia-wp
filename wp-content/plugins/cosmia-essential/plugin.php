@@ -10,13 +10,13 @@
  * Text Domain: cosmia-essential
  * Domain Path: /languages
  * License: GPL v2 or later
- * 
+ *
  * Elementor requires at least: 3.5
- * 
+ *
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -38,7 +38,6 @@ define('COSMIA_ESSENTIAL_WIDGET_PATH', COSMIA_ESSENTIAL_PATH . 'includes/Widgets
 require_once COSMIA_ESSENTIAL_PATH . 'includes/Autoloader.php';
 \ThemeJunction\Cosmia\Autoloader::register();
 
-
 /**
  * Activation hook
  */
@@ -46,7 +45,6 @@ register_activation_hook(
   COSMIA_ESSENTIAL_FILE,
   ['\ThemeJunction\Cosmia\Core', 'on_activate']
 );
-
 
 /*
  * Initialize plugin

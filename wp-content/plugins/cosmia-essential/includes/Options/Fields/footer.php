@@ -6,7 +6,7 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -16,7 +16,7 @@ Redux::set_section('cosmia_options', [
   'title'  => esc_html__('Footer', 'cosmia-essential'),
   'id'     => $prefix . 'footer_section',
   'icon'   => 'el el-photo',
-  'desc'    => tjn_kses('<span class="tjn-alert warning">This feature is supported only with the default footer and is not compatible with Elementor Footer templates.</span>'),
+  'desc'   => tjn_kses('<span class="tjn-alert warning">This feature is supported only with the default footer and is not compatible with Elementor Footer templates.</span>'),
   'fields' => [
     [
       'id'       => $prefix . 'footer_widget_column',
@@ -46,6 +46,6 @@ Redux::set_section('cosmia_options', [
       'title'       => esc_html__('Copyright Text', 'cosmia-essential'),
       'default'     => tjn_kses('&copy; [year] <a target="_blank" href="#">Cosmia</a>. All Rights Reserved.'),
       'description' => esc_html__('Enter the footer copyright text here.', 'cosmia-essential'),
-    ]
-  ]
+    ],
+  ],
 ]);

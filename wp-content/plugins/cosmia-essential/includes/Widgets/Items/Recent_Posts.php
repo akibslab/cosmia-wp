@@ -6,15 +6,13 @@
  * @package Cosmia_Essential
  */
 
-
 namespace ThemeJunction\Cosmia\Widgets\Items;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
 use WP_Widget;
-
 
 /**
  * Recent_Posts class.
@@ -26,8 +24,8 @@ class Recent_Posts extends WP_Widget {
    */
   public function __construct() {
     $widget_opt = [
-      'classname'     => 'tjn_recent-posts',
-      'description'   => esc_html__('Displays recent posts with thumbnail.', 'cosmia-essential')
+      'classname'   => 'tjn_recent-posts',
+      'description' => esc_html__('Displays recent posts with thumbnail.', 'cosmia-essential'),
     ];
     parent::__construct('tjn_recent_posts', esc_html__('TJN Recent Posts', 'cosmia-essential'), $widget_opt);
   }
@@ -37,15 +35,15 @@ class Recent_Posts extends WP_Widget {
    */
   public function widget($args, $instance) {
 
-    $title  = $instance['title'] ?? esc_html__('Recent Posts', 'cosmia-essential');
-    $number = !empty($instance['number']) ? (int) $instance['number'] : 3;
-    $order = !empty($instance['posts_order']) ? $instance['posts_order'] : 'DESC';
-    $skip_current = ! empty($instance['skip_current']);
+    $title           = $instance['title'] ?? esc_html__('Recent Posts', 'cosmia-essential');
+    $number          = !empty($instance['number']) ? (int) $instance['number'] : 3;
+    $order           = !empty($instance['posts_order']) ? $instance['posts_order'] : 'DESC';
+    $skip_current    = !empty($instance['skip_current']);
     $current_post_id = get_the_ID();
 
     echo $args['before_widget'];
 
-    if (! empty($title)) {
+    if (!empty($title)) {
       echo $args['before_title'] . esc_html($title) . $args['after_title'];
     }
 
@@ -106,7 +104,7 @@ class Recent_Posts extends WP_Widget {
 
     $title  = $instance['title'] ?? esc_html__('Recent Posts', 'cosmia-essential');
     $number = $instance['number'] ?? 3;
-    $order = $instance['posts_order'] ?? 'DESC';
+    $order  = $instance['posts_order'] ?? 'DESC';
 ?>
     <p>
       <label for="<?php echo esc_attr($this->get_field_id('title')); ?>">
@@ -154,7 +152,7 @@ class Recent_Posts extends WP_Widget {
     <p>
       <input class="checkbox"
         type="checkbox"
-        <?php checked(! empty($instance['skip_current']), true); ?>
+        <?php checked(!empty($instance['skip_current']), true); ?>
         id="<?php echo esc_attr($this->get_field_id('skip_current')); ?>"
         name="<?php echo esc_attr($this->get_field_name('skip_current')); ?>" />
 
@@ -176,7 +174,7 @@ class Recent_Posts extends WP_Widget {
       'posts_order'  => in_array($new_instance['posts_order'], ['ASC', 'DESC'], true)
         ? $new_instance['posts_order']
         : 'DESC',
-      'skip_current' => ! empty($new_instance['skip_current']) ? 1 : 0,
+      'skip_current' => !empty($new_instance['skip_current']) ? 1 : 0,
     ];
   }
 }

@@ -14,6 +14,8 @@ $tjnFooterColumns              = tjn_option("tjn_footer_widget_column", 4);
 $tjnFooterMenu                 = tjn_option("tjn_footer_menu", '0');
 $tjnFooterCopyrightMiddleClass = !empty($tjnFooterMenu) ? 'justify-content-center justify-content-md-between' : 'justify-content-center';
 
+$footer_class = [];
+
 for ($num = 1; $num <= $tjnFooterColumns; $num++) {
 
   switch ($num) {

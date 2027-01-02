@@ -6,7 +6,7 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -17,7 +17,7 @@ $tjnSidebarPosition     = ('left' == $tjnPageSidebarPosition) ? "flex-row-revers
 
 $tjnSidebarColumn = !empty($tjnPageSidebarEnable) ? 8 : 12;
 
-do_action('tjn_before_main_content'); // Before Main Content
+do_action('tjn_cosmia_render_before_main_content'); // Before Main Content
 ?>
 
 <main id="content" class="site-main tjn-content">

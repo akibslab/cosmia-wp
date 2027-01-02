@@ -6,7 +6,7 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -55,23 +55,23 @@ Redux::set_section('cosmia_options', [
     ],
 
     [
-      'id' => $prefix . 'blog_sidebar_position',
-      'type' => 'image_select',
-      'title' => esc_html__('Sidebar Position', 'cosmia-essential'),
+      'id'      => $prefix . 'blog_sidebar_position',
+      'type'    => 'image_select',
+      'title'   => esc_html__('Sidebar Position', 'cosmia-essential'),
       'options' => [
-        'left-sidebar' => [
-          'alt' => esc_html__('Left Sidebar', 'cosmia-essential'),
-          'img' => COSMIA_ESSENTIAL_IMAGE_URL . 'admin/left-sidebar.png',
+        'left-sidebar'  => [
+          'alt'   => esc_html__('Left Sidebar', 'cosmia-essential'),
+          'img'   => COSMIA_ESSENTIAL_IMAGE_URL . 'admin/left-sidebar.png',
           'title' => esc_html__('Left Sidebar', 'cosmia-essential'),
         ],
         'right-sidebar' => [
-          'alt' => esc_html__('Right Sidebar', 'cosmia-essential'),
-          'img' => COSMIA_ESSENTIAL_IMAGE_URL . 'admin/right-sidebar.png',
+          'alt'   => esc_html__('Right Sidebar', 'cosmia-essential'),
+          'img'   => COSMIA_ESSENTIAL_IMAGE_URL . 'admin/right-sidebar.png',
           'title' => esc_html__('Right Sidebar', 'cosmia-essential'),
         ],
-        'no-sidebar' => [
-          'alt' => esc_html__('No Sidebar', 'cosmia-essential'),
-          'img' => COSMIA_ESSENTIAL_IMAGE_URL . 'admin/no-sidebar.png',
+        'no-sidebar'    => [
+          'alt'   => esc_html__('No Sidebar', 'cosmia-essential'),
+          'img'   => COSMIA_ESSENTIAL_IMAGE_URL . 'admin/no-sidebar.png',
           'title' => esc_html__('No Sidebar', 'cosmia-essential'),
         ],
       ],

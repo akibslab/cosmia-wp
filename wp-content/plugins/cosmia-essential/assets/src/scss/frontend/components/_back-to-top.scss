@@ -25,22 +25,21 @@ START: Back to top CSS
 		top: 0;
 		width: 100%;
 		height: 100%;
-		border: 2px solid var(--tj-color-theme-secondary);
-		opacity: 0.3;
+		border: 2px solid color-mix(in srgb, var(--tj-color-theme-primary) 30%, transparent);
 		border-radius: 50%;
 		z-index: -1;
 	}
 
 	&::after {
 		position: absolute;
-		content: "\e953";
+		content: "\e909";
 		font-family: var(--tj-ff-icons);
 		font-size: 20px;
 		line-height: 1;
-		color: var(--tj-color-theme-secondary);
+		color: var(--tj-color-theme-primary);
 		inset-inline-start: 50%;
 		top: 50%;
-		transform: translate(-50%, -50%) rotate(-90deg);
+		transform: translate(-50%, -50%);
 	}
 
 	&.active-progress {
@@ -63,7 +62,7 @@ START: Back to top CSS
 
 		&.progress-circle {
 			path {
-				stroke: var(--tj-color-theme-secondary);
+				stroke: var(--tj-color-theme-primary);
 				stroke-width: 4;
 				box-sizing: border-box;
 				-webkit-transition: all 200ms linear;

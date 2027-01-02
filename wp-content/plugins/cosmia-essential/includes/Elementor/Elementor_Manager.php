@@ -12,7 +12,7 @@ use ThemeJunction\Cosmia\Elementor\Extensions\Animation;
 use ThemeJunction\Cosmia\Elementor\Extensions\Backdrop_Filter;
 use ThemeJunction\Cosmia\Elementor\Extensions\Text_Animation;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -72,7 +72,6 @@ class Elementor_Manager {
     add_action('elementor/frontend/after_register_scripts', [$this, 'register_frontend_scripts']);
   }
 
-
   /**
    * Initialize Extensions
    */
@@ -81,7 +80,6 @@ class Elementor_Manager {
     Text_Animation::instance();
     Backdrop_Filter::instance();
   }
-
 
   /**
    * Register Custom Categories
@@ -116,7 +114,6 @@ class Elementor_Manager {
     $set_categories->call($elements_manager, $final_categories);
   }
 
-
   /**
    * Auto-register widgets, supports dependencies and subfolders
    */
@@ -133,7 +130,7 @@ class Elementor_Manager {
 
     foreach ($iterator as $file) {
 
-      if (! $file->isFile() || 'php' !== strtolower($file->getExtension())) {
+      if (!$file->isFile() || 'php' !== strtolower($file->getExtension())) {
         continue;
       }
 
@@ -141,7 +138,7 @@ class Elementor_Manager {
       $file_path = $file->getPathname();
 
       // Normalize slashes for ALL OS
-      $file_path = wp_normalize_path($file_path);
+      $file_path               = wp_normalize_path($file_path);
       $widgets_path_normalized = wp_normalize_path($widgets_path);
 
       // Relative path
@@ -165,7 +162,7 @@ class Elementor_Manager {
       $full_class = '\\ThemeJunction\\Cosmia\\Elementor\\Widgets\\' . $class_path;
 
       // Skip if class not found
-      if (! class_exists($full_class)) {
+      if (!class_exists($full_class)) {
         continue;
       }
 
@@ -182,8 +179,8 @@ class Elementor_Manager {
         foreach ($widget_instance->required_plugins as $dependency) {
 
           if (
-            ! class_exists($dependency) &&
-            ! function_exists($dependency)
+            !class_exists($dependency) &&
+            !function_exists($dependency)
           ) {
             $skip = true;
             break;
@@ -199,7 +196,6 @@ class Elementor_Manager {
       $widgets_manager->register($widget_instance);
     }
   }
-
 
   /**
    * Register Custom Icons
@@ -218,7 +214,6 @@ class Elementor_Manager {
 
     return $tabs;
   }
-
 
   /**
    * Enqueue Editor Style
@@ -239,11 +234,11 @@ class Elementor_Manager {
    */
   public function register_frontend_styles() {
     foreach (self::get_library_styles() as $key => $style) {
-      wp_register_style($style['handler'],  COSMIA_ESSENTIAL_LIB_URL . $style['src'], $style['dep'], $style['version'], $style['media']);
+      wp_register_style($style['handler'], COSMIA_ESSENTIAL_LIB_URL . $style['src'], $style['dep'], $style['version'], $style['media']);
     }
 
     foreach (self::get_widget_styles() as $key => $style) {
-      wp_register_style($style['handler'],  COSMIA_ESSENTIAL_ASSETS_URL . 'css/' . $style['src'], $style['dep'], $style['version'], $style['media']);
+      wp_register_style($style['handler'], COSMIA_ESSENTIAL_ASSETS_URL . 'css/' . $style['src'], $style['dep'], $style['version'], $style['media']);
     }
   }
 
@@ -290,13 +285,12 @@ class Elementor_Manager {
     ];
   }
 
-
   /**
    * Function widget_style
    */
   private static function get_widget_styles() {
     return [
-      'section-title'         => [
+      'section-title' => [
         'handler' => 'tjn-section-title',
         'src'     => 'widgets/section-title.min.css',
         'dep'     => [],
@@ -311,7 +305,7 @@ class Elementor_Manager {
    */
   private static function get_widget_scripts() {
     return [
-      'accordion'          => [
+      'accordion' => [
         'handler' => 'tjn-accordion',
         'src'     => 'widgets/accordion.min.js',
         'dep'     => ['jquery'],

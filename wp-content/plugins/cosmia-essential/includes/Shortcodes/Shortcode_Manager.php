@@ -8,7 +8,7 @@
 
 namespace ThemeJunction\Cosmia\Shortcodes;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -20,7 +20,6 @@ class Shortcode_Manager {
    * @var Core
    */
   private static $instance = null;
-
 
   /**
    * Get instance.

@@ -46,8 +46,8 @@ if (!class_exists('ReduxFramework')) {
 <header class="tjn_admin_header">
   <div class="tjn_admin_header_inner">
     <div class="tjn_admin_logo">
-      <?php if (has_action('tjn_cosmia_brand_logo')) {
-        do_action('tjn_cosmia_brand_logo');
+      <?php if (has_action('tjn_cosmia_render_brand_logo')) {
+        do_action('tjn_cosmia_render_brand_logo');
       } else {
         // get logo id
         $logo_id = get_theme_mod('custom_logo');

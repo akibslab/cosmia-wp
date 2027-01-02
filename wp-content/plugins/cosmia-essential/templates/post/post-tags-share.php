@@ -6,22 +6,22 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
-$tjnBlogTags     = tjn_option("tjn_blog_tags", 1);
-$tjnBlogSingleSocials     = tjn_option("tjn_blog_social_share", 0);
+$tjnBlogTags          = tjn_option("tjn_blog_tags", 1);
+$tjnBlogSingleSocials = tjn_option("tjn_blog_social_share", 0);
 ?>
 
 <div class="tjn_post_tags_share">
 
   <!-- tags -->
-  <?php if (has_tag() && !empty($tjnBlogTags)) : ?>
+  <?php if (has_tag() && !empty($tjnBlogTags)): ?>
     <?php echo tjn_cosmia_get_tag(); ?>
   <?php endif; ?>
 
-  <?php if (!empty($tjnBlogSingleSocials)) : ?>
+  <?php if (!empty($tjnBlogSingleSocials)): ?>
     <!-- social share -->
     <div class="tjn_post_social_share">
       <span class="share_title"><?php esc_html_e('Share:', 'cosmia-essential'); ?> </span>

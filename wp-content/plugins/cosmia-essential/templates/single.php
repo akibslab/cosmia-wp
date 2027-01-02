@@ -6,20 +6,19 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
-
-$tjnBlogSidebar       = tjn_option('tjn_blog_sidebar_position', 'right');
-$tjnBlogColumn = is_active_sidebar('blog-sidebar') && !('no-sidebar' == $tjnBlogSidebar) ? 8 : 12;
+$tjnBlogSidebar     = tjn_option('tjn_blog_sidebar_position', 'right');
+$tjnBlogColumn      = is_active_sidebar('blog-sidebar') && !('no-sidebar' == $tjnBlogSidebar) ? 8 : 12;
 $tjnSidebarPosition = ('left-sidebar' == $tjnBlogSidebar) ? "flex-row-reverse" : "";
 
-$tjnBlogTags     = tjn_option("tjn_blog_tags", 1);
-$tjnBlogSingleSocials     = tjn_option("tjn_blog_social_share", 0);
-$tjnBlogPostNavigation     = tjn_option("tjn_blog_post_navigation", 0);
+$tjnBlogTags           = tjn_option("tjn_blog_tags", 1);
+$tjnBlogSingleSocials  = tjn_option("tjn_blog_social_share", 0);
+$tjnBlogPostNavigation = tjn_option("tjn_blog_post_navigation", 0);
 
-do_action('tjn_before_main_content'); // Before Main Content
+do_action('tjn_cosmia_render_before_main_content'); // Before Main Content
 ?>
 
 <main id="content" class="site-main tjn-content">
@@ -73,7 +72,7 @@ do_action('tjn_before_main_content'); // Before Main Content
           </div> <!-- !single post -->
         </div>
 
-        <?php if (is_active_sidebar('blog-sidebar') && !('no-sidebar' == $tjnBlogSidebar)) : ?>
+        <?php if (is_active_sidebar('blog-sidebar') && !('no-sidebar' == $tjnBlogSidebar)): ?>
           <!-- sidebar -->
           <div class="col-lg-4">
             <aside class="tjn_sidebar">

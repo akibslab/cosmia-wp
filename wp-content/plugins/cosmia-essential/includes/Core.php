@@ -9,20 +9,19 @@
 namespace ThemeJunction\Cosmia;
 
 use ThemeJunction\Cosmia\Assets\Assets;
-use ThemeJunction\Cosmia\Sidebar\Sidebar_Manager;
-use ThemeJunction\Cosmia\Shortcodes\Shortcode_Manager;
 use ThemeJunction\Cosmia\Elementor\Elementor_Manager;
-use ThemeJunction\Cosmia\Widgets\Widget_Manager;
 use ThemeJunction\Cosmia\Hooks\Theme_Hooks;
+use ThemeJunction\Cosmia\Import\Demo_Importer;
+use ThemeJunction\Cosmia\Meta_Boxes\Global_Metabox;
 use ThemeJunction\Cosmia\Options\Redux_Tracking;
 use ThemeJunction\Cosmia\Options\Theme_Options;
-use ThemeJunction\Cosmia\Meta_Boxes\Global_Metabox;
-use ThemeJunction\Cosmia\Import\Demo_Importer;
+use ThemeJunction\Cosmia\Shortcodes\Shortcode_Manager;
+use ThemeJunction\Cosmia\Sidebar\Sidebar_Manager;
+use ThemeJunction\Cosmia\Widgets\Widget_Manager;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
-
 
 /**
  * Core class.
@@ -49,7 +48,6 @@ final class Core {
    * @var Core
    */
   private static $instance = null;
-
 
   /**
    * Get instance.
@@ -102,19 +100,18 @@ final class Core {
     $this->load_frameworks();
   }
 
-
   /**
    * On plugins loaded.
    */
   public function on_plugins_loaded() {
     // Check if Elementor installed and activated
-    if (! did_action('elementor/loaded')) {
+    if (!did_action('elementor/loaded')) {
       add_action('admin_notices', [$this, 'admin_notice_missing_main_plugin']);
       return;
     }
 
     // Check for required Elementor version
-    if (! version_compare(ELEMENTOR_VERSION, self::MINIMUM_ELEMENTOR_VERSION, '>=')) {
+    if (!version_compare(ELEMENTOR_VERSION, self::MINIMUM_ELEMENTOR_VERSION, '>=')) {
       add_action('admin_notices', [$this, 'admin_notice_minimum_elementor_version']);
       return;
     }
@@ -132,7 +129,6 @@ final class Core {
     $this->init_components();
   }
 
-
   /**
    * Load global helper files
    */
@@ -141,18 +137,17 @@ final class Core {
     require_once COSMIA_ESSENTIAL_PATH . 'includes/Options/Option_Functions.php';
   }
 
-
   /**
    * Load plugin frameworks
    */
   private function load_frameworks() {
-    if (! class_exists('Redux')) {
+    if (!class_exists('Redux')) {
       require_once COSMIA_ESSENTIAL_FRAMEWORK_PATH . 'redux-core/framework.php';
     }
-    if (! class_exists('RW_Meta_Box')) {
+    if (!class_exists('RW_Meta_Box')) {
       require_once COSMIA_ESSENTIAL_FRAMEWORK_PATH . 'meta-box/meta-box.php';
     }
-    if (! class_exists('MB_Conditional_Logic')) {
+    if (!class_exists('MB_Conditional_Logic')) {
       if (file_exists(COSMIA_ESSENTIAL_FRAMEWORK_PATH . 'meta-box/addons/meta-box-conditional-logic/meta-box-conditional-logic.php')) {
         require_once COSMIA_ESSENTIAL_FRAMEWORK_PATH . 'meta-box/addons/meta-box-conditional-logic/meta-box-conditional-logic.php';
       }
@@ -173,7 +168,6 @@ final class Core {
       require_once COSMIA_ESSENTIAL_PATH . 'includes/Options/styling-options.php';
     }
   }
-
 
   /**
    * Initialize plugin components.
@@ -211,14 +205,13 @@ final class Core {
     update_option('elementor_unfiltered_files_upload', '1');
   }
 
-
   /**
    * Admin notice
    *
    * Warning when the site doesn't have Elementor installed or activated.
    */
   public function admin_notice_missing_main_plugin() {
-    if (! current_user_can('activate_plugins')) {
+    if (!current_user_can('activate_plugins')) {
       return;
     }
 
@@ -280,7 +273,7 @@ final class Core {
    * Warning when the site doesn't have a minimum required Elementor version.
    */
   public function admin_notice_minimum_elementor_version() {
-    if (! current_user_can('update_plugins')) {
+    if (!current_user_can('update_plugins')) {
       return;
     }
 

@@ -6,15 +6,13 @@
  * @package Cosmia_Essential
  */
 
-
 namespace ThemeJunction\Cosmia\Widgets\Items;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
 use WP_Widget;
-
 
 /**
  * Post_Categories class.
@@ -25,28 +23,27 @@ class Post_Categories extends WP_Widget {
    */
   public function __construct() {
     $widget_opt = [
-      'classname'     => 'tjn_post-categories',
-      'description'   => esc_html__('Displays post category with count.', 'cosmia-essential')
+      'classname'   => 'tjn_post-categories',
+      'description' => esc_html__('Displays post category with count.', 'cosmia-essential'),
     ];
     parent::__construct('tjn_post_categories', esc_html__('TJN Post Category', 'cosmia-essential'), $widget_opt);
   }
-
 
   /**
    * Frontend output
    */
   public function widget($args, $instance) {
 
-    $title  = $instance['title'] ?? esc_html__('Categories', 'cosmia-essential');
-    $number = !empty($instance['number']) ? (int) $instance['number'] : 5;
-    $orderby = !empty($instance['orderby']) ? $instance['orderby'] : 'name';
-    $order = !empty($instance['order']) ? $instance['order'] : 'ASC';
-    $show_count = ! empty($instance['show_count']);
-    $hide_empty = ! empty($instance['hide_empty']);
+    $title      = $instance['title'] ?? esc_html__('Categories', 'cosmia-essential');
+    $number     = !empty($instance['number']) ? (int) $instance['number'] : 5;
+    $orderby    = !empty($instance['orderby']) ? $instance['orderby'] : 'name';
+    $order      = !empty($instance['order']) ? $instance['order'] : 'ASC';
+    $show_count = !empty($instance['show_count']);
+    $hide_empty = !empty($instance['hide_empty']);
 
     echo $args['before_widget'];
 
-    if (! empty($title)) {
+    if (!empty($title)) {
       echo $args['before_title'] . esc_html($title) . $args['after_title'];
     }
 
@@ -90,11 +87,11 @@ class Post_Categories extends WP_Widget {
    */
   public function form($instance) {
 
-    $title  = $instance['title'] ?? esc_html__('Categories', 'cosmia-essential');
-    $number = $instance['number'] ?? 5;
-    $orderby = $instance['orderby'] ?? 'name';
-    $order = $instance['order'] ?? 'ASC';
-    $show_count = ! empty($instance['show_count']);
+    $title      = $instance['title'] ?? esc_html__('Categories', 'cosmia-essential');
+    $number     = $instance['number'] ?? 5;
+    $orderby    = $instance['orderby'] ?? 'name';
+    $order      = $instance['order'] ?? 'ASC';
+    $show_count = !empty($instance['show_count']);
     $hide_empty = $instance['hide_empty'] ?? 0;
 ?>
     <p>
@@ -198,8 +195,8 @@ class Post_Categories extends WP_Widget {
       'order'      => in_array($new_instance['order'], ['ASC', 'DESC'], true)
         ? $new_instance['order']
         : 'ASC',
-      'show_count' => ! empty($new_instance['show_count']) ? 1 : 0,
-      'hide_empty' => ! empty($new_instance['hide_empty']) ? 1 : 0,
+      'show_count' => !empty($new_instance['show_count']) ? 1 : 0,
+      'hide_empty' => !empty($new_instance['hide_empty']) ? 1 : 0,
     ];
   }
 }

@@ -6,13 +6,13 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 ?>
 
 <div id="comments" class="tjn_comments_container">
-  <?php if (get_comments_number() >= 1) : ?>
+  <?php if (get_comments_number() >= 1): ?>
     <div class="tjn_comments_wrap">
       <?php
       $comment_count = (int) get_comments_number();
@@ -36,7 +36,7 @@ if (! defined('ABSPATH')) {
     </div>
   <?php endif; ?>
 
-  <?php if (get_comment_pages_count() > 1 && get_option('page_comments')) : ?>
+  <?php if (get_comment_pages_count() > 1 && get_option('page_comments')): ?>
     <!-- comment pagination -->
     <div class="tjn-comment__pagination">
       <nav id="comment-nav-below" class="comment__navigation" role="navigation">
@@ -53,7 +53,6 @@ if (! defined('ABSPATH')) {
       </nav><!-- #comment-nav-below -->
     </div>
   <?php endif; // check for comment navigation
-
 
   $post_id = '';
   if (null === $post_id) {
@@ -81,7 +80,7 @@ if (! defined('ABSPATH')) {
     $cl = '';
   }
   $defaults = [
-    'comment_field' => '
+    'comment_field'  => '
           <div class="row cg-20">
               <div class="col-12 ' . $cl . '">
                 <div class="form-input">
@@ -91,21 +90,21 @@ if (! defined('ABSPATH')) {
               </div>
               <div class="clearfix"></div>
           </div>',
-    'fields'        => $fields,
+    'fields'         => $fields,
 
-    'id_form'       => 'tjnCommentForm',
-    'class_form'         => 'tjn_comment_form tj_wpost_comment_form',
-    'title_reply'        => esc_html__('Leave a Comment', 'cosmia-essential'),
-    'title_reply_to'     => esc_html__('Leave a Reply to %s', 'cosmia-essential'),
-    'id_submit'       => 'submit',
-    'class_submit'     => 'submit tj-btn tj-btn-dark',
-    'label_submit'     => esc_html__('Submit Now', 'cosmia-essential'),
-    'submit_field' =>  '<div class="form-submit default-details__cmtbtn comments-btn">%1$s %2$s</div>',
-    'submit_button' => '<button name="%1$s" type="submit" id="%2$s" class="%3$s" >
+    'id_form'        => 'tjnCommentForm',
+    'class_form'     => 'tjn_comment_form tj_wpost_comment_form',
+    'title_reply'    => esc_html__('Leave a Comment', 'cosmia-essential'),
+    'title_reply_to' => esc_html__('Leave a Reply to %s', 'cosmia-essential'),
+    'id_submit'      => 'submit',
+    'class_submit'   => 'submit tj-btn tj-btn-dark',
+    'label_submit'   => esc_html__('Submit Now', 'cosmia-essential'),
+    'submit_field'   => '<div class="form-submit default-details__cmtbtn comments-btn">%1$s %2$s</div>',
+    'submit_button'  => '<button name="%1$s" type="submit" id="%2$s" class="%3$s" >
             <span class="btn-text"><span>%4$s</span></span>
             <span class="btn-icon"><i class="tji-arrow-right"></i></span>
           </button>',
-    'format'        => 'xhtml',
+    'format'         => 'xhtml',
   ];
 
   comment_form($defaults);

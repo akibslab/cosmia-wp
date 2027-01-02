@@ -6,11 +6,11 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit;
 }
 
-if (! function_exists('tjn_option')) {
+if (!function_exists('tjn_option')) {
 
   /**
    * Get a theme option value.
@@ -24,7 +24,7 @@ if (! function_exists('tjn_option')) {
     global $cosmia_options;
 
     // Ensure $cosmia_options is loaded
-    if (! isset($cosmia_options) || empty($cosmia_options)) {
+    if (!isset($cosmia_options) || empty($cosmia_options)) {
       $cosmia_options = get_option('cosmia_options');
     }
 

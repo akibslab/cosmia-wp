@@ -10,7 +10,7 @@ namespace ThemeJunction\Cosmia\Options;
 
 use Redux;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -23,7 +23,6 @@ class Theme_Options {
    */
   private static $instance = null;
 
-
   /**
    * Get instance.
    *
@@ -35,7 +34,6 @@ class Theme_Options {
     }
     return self::$instance;
   }
-
 
   /**
    * Option name (opt_name)
@@ -53,7 +51,7 @@ class Theme_Options {
    * Initialize Redux.
    */
   public function initialize_redux() {
-    if (! class_exists('Redux')) {
+    if (!class_exists('Redux')) {
       return;
     }
 
@@ -113,11 +111,11 @@ class Theme_Options {
           'rounded' => false,
           'style'   => '',
         ],
-        'tip_position' => [
+        'tip_position'  => [
           'my' => 'top left',
           'at' => 'bottom right',
         ],
-        'tip_effect'   => [
+        'tip_effect'    => [
           'show' => [
             'effect'   => 'slide',
             'duration' => '500',
@@ -130,7 +128,7 @@ class Theme_Options {
           ],
         ],
       ],
-      'share_icons' => [
+      'share_icons'        => [
         [
           'url'   => '#',
           'title' => 'Like us on Facebook',

@@ -6,7 +6,7 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -27,12 +27,13 @@ Redux::set_section('cosmia_options', [
       'off'      => esc_html__('Disabled', 'cosmia-essential'),
     ],
     [
-      'id'       => $prefix . 'page_header_img',
-      'type'     => 'media',
-      'url'      => true,
-      'title'    => esc_html__('Page Header Image', 'cosmia-essential'),
-      'subtitle' => esc_html__('Upload an image for the page header background.', 'cosmia-essential'),
-      'required' => [
+      'id'           => $prefix . 'page_header_img',
+      'type'         => 'media',
+      'url'          => true,
+      'preview_size' => 'thumbnail',
+      'title'        => esc_html__('Page Header Image', 'cosmia-essential'),
+      'subtitle'     => esc_html__('Upload an image for the page header background.', 'cosmia-essential'),
+      'required'     => [
         [$prefix . 'enable_page_header', 'equals', 1],
       ],
     ],

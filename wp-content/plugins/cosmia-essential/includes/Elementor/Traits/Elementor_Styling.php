@@ -355,21 +355,21 @@ trait Elementor_Styling {
     $this->add_responsive_control(
       'tjn_' . $control_id . '_icon_width',
       [
-        'label' => esc_html__('Width', 'cosmia-essential'),
-        'type' => Controls_Manager::SLIDER,
+        'label'      => esc_html__('Width', 'cosmia-essential'),
+        'type'       => Controls_Manager::SLIDER,
         'size_units' => ['px', '%', 'em', 'rem', 'custom'],
-        'range' => [
+        'range'      => [
           'px' => [
-            'min' => 0,
-            'max' => 1000,
+            'min'  => 0,
+            'max'  => 1000,
             'step' => 1,
           ],
-          '%' => [
+          '%'  => [
             'min' => 0,
             'max' => 100,
           ],
         ],
-        'selectors' => [
+        'selectors'  => [
           '{{WRAPPER}} ' . $control_selector => 'width: {{SIZE}}{{UNIT}};',
         ],
       ]
@@ -377,21 +377,21 @@ trait Elementor_Styling {
     $this->add_responsive_control(
       'tjn_' . $control_id . '_icon_height',
       [
-        'label' => esc_html__('Height', 'cosmia-essential'),
-        'type' => Controls_Manager::SLIDER,
+        'label'      => esc_html__('Height', 'cosmia-essential'),
+        'type'       => Controls_Manager::SLIDER,
         'size_units' => ['px', '%', 'em', 'rem', 'custom'],
-        'range' => [
+        'range'      => [
           'px' => [
-            'min' => 0,
-            'max' => 1000,
+            'min'  => 0,
+            'max'  => 1000,
             'step' => 1,
           ],
-          '%' => [
+          '%'  => [
             'min' => 0,
             'max' => 100,
           ],
         ],
-        'selectors' => [
+        'selectors'  => [
           '{{WRAPPER}} ' . $control_selector => 'height: {{SIZE}}{{UNIT}};',
         ],
       ]
@@ -399,24 +399,24 @@ trait Elementor_Styling {
     $this->add_responsive_control(
       'tjn_' . $control_id . '_icon_size',
       [
-        'label' => esc_html__('Icon Size', 'cosmia-essential'),
-        'type' => Controls_Manager::SLIDER,
+        'label'      => esc_html__('Icon Size', 'cosmia-essential'),
+        'type'       => Controls_Manager::SLIDER,
         'size_units' => ['px', '%', 'em', 'rem', 'custom'],
-        'range' => [
+        'range'      => [
           'px' => [
-            'min' => 0,
-            'max' => 100,
+            'min'  => 0,
+            'max'  => 100,
             'step' => 1,
           ],
-          '%' => [
+          '%'  => [
             'min' => 0,
             'max' => 100,
           ],
         ],
-        'selectors' => [
+        'selectors'  => [
           '{{WRAPPER}} ' . $control_selector => 'font-size: {{SIZE}}{{UNIT}};',
         ],
-        'separator' => 'before'
+        'separator'  => 'before',
       ]
     );
     $this->add_control(
@@ -442,7 +442,7 @@ trait Elementor_Styling {
     $this->add_group_control(
       Group_Control_Border::get_type(),
       [
-        'name' => 'tjn_' . $control_id . '_icon_border',
+        'name'     => 'tjn_' . $control_id . '_icon_border',
         'selector' => '{{WRAPPER}} ' . $control_selector,
       ]
     );
@@ -455,7 +455,7 @@ trait Elementor_Styling {
         'selectors'  => [
           '{{WRAPPER}} ' . $control_selector => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
         ],
-        'separator' => 'before'
+        'separator'  => 'before',
       ]
     );
     $this->add_responsive_control(
@@ -2210,9 +2210,9 @@ trait Elementor_Styling {
     $this->add_responsive_control(
       'tjn_' . $control_id . '_dot_alignment',
       [
-        'label'        => esc_html__('Alignment', 'cosmia-essential'),
-        'type'         => Controls_Manager::CHOOSE,
-        'options'      => [
+        'label'     => esc_html__('Alignment', 'cosmia-essential'),
+        'type'      => Controls_Manager::CHOOSE,
+        'options'   => [
           'start'  => [
             'title' => esc_html__('Left', 'cosmia-essential'),
             'icon'  => 'eicon-text-align-left',

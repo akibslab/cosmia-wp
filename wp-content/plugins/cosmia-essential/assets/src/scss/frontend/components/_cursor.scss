@@ -32,7 +32,7 @@ START: Cursor CSS
 		width: 6px;
 		height: 6px;
 		z-index: 100;
-		background-color: var(--tj-color-theme-secondary);
+		background-color: var(--tj-color-theme-primary);
 		transition:
 			width 0.3s ease-in-out,
 			height 0.3s ease-in-out,
@@ -44,8 +44,7 @@ START: Cursor CSS
 			margin-top: -40px;
 			width: 80px;
 			height: 80px;
-			background-color: var(--tj-color-theme-secondary);
-			opacity: 0.3;
+			background-color: color-mix(in srgb, var(--tj-color-theme-primary) 30%, transparent);
 		}
 	}
 
@@ -54,7 +53,7 @@ START: Cursor CSS
 		margin-top: -15px;
 		width: 30px;
 		height: 30px;
-		border: 2px solid var(--tj-color-theme-secondary);
+		border: 2px solid var(--tj-color-theme-primary);
 		-webkit-box-sizing: border-box;
 		box-sizing: border-box;
 		z-index: 100;

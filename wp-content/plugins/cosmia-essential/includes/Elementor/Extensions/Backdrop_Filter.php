@@ -9,7 +9,6 @@
 namespace ThemeJunction\Cosmia\Elementor\Extensions;
 
 use Elementor\Controls_Manager;
-use Elementor\Plugin;
 
 if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
@@ -59,7 +58,6 @@ class Backdrop_Filter {
   public static function enqueue_scripts() {
   }
 
-
   /**
    * Register Controls
    */
@@ -74,10 +72,10 @@ class Backdrop_Filter {
     $element->add_control(
       'tjn_backdrop_filter_type',
       [
-        'label'     => esc_html__('Filter Type', 'cosmia-essential'),
-        'type'      => Controls_Manager::SELECT,
-        'default'   => 'none',
-        'options'   => [
+        'label'   => esc_html__('Filter Type', 'cosmia-essential'),
+        'type'    => Controls_Manager::SELECT,
+        'default' => 'none',
+        'options' => [
           'none'       => esc_html__('None', 'cosmia-essential'),
           'blur'       => esc_html__('Blur', 'cosmia-essential'),
           'brightness' => esc_html__('Brightness', 'cosmia-essential'),
@@ -105,15 +103,15 @@ class Backdrop_Filter {
             'step' => 1,
           ],
         ],
-        'default' => [
+        'default'    => [
           'unit' => 'px',
           'size' => 20,
         ],
-        'selectors' => [
+        'selectors'  => [
           '{{WRAPPER}}' => 'backdrop-filter: blur({{SIZE}}{{UNIT}});',
         ],
-        'condition' => [
-          'tjn_backdrop_filter_type'   => 'blur',
+        'condition'  => [
+          'tjn_backdrop_filter_type' => 'blur',
         ],
       ]
     );
@@ -143,15 +141,15 @@ class Backdrop_Filter {
               'step' => 1,
             ],
           ],
-          'default' => [
+          'default'    => [
             'unit' => '%',
             'size' => 100,
           ],
-          'selectors' => [
+          'selectors'  => [
             '{{WRAPPER}}' => "backdrop-filter: {$filter}({{SIZE}}{{UNIT}});",
           ],
           'condition' => [
-            'tjn_backdrop_filter_type'   => $filter,
+            'tjn_backdrop_filter_type' => $filter,
           ],
         ]
       );
@@ -170,15 +168,15 @@ class Backdrop_Filter {
             'step' => 1,
           ],
         ],
-        'default' => [
+        'default'    => [
           'unit' => 'deg',
           'size' => 0,
         ],
-        'selectors' => [
+        'selectors'  => [
           '{{WRAPPER}}' => 'backdrop-filter: hue-rotate({{SIZE}}{{UNIT}});',
         ],
-        'condition' => [
-          'tjn_backdrop_filter_type'   => 'hue-rotate',
+        'condition'  => [
+          'tjn_backdrop_filter_type' => 'hue-rotate',
         ],
       ]
     );

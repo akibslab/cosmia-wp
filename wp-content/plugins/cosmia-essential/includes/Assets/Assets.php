@@ -8,7 +8,7 @@
 
 namespace ThemeJunction\Cosmia\Assets;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -84,8 +84,8 @@ class Assets {
       'tjn-admin',
       'tjn_admin_vars',
       [
-        'nonce'        => wp_create_nonce('tjn-admin-nonce'),
-        'ajaxurl'      => admin_url('admin-ajax.php'),
+        'nonce'   => wp_create_nonce('tjn-admin-nonce'),
+        'ajaxurl' => admin_url('admin-ajax.php'),
       ]
     );
   }
@@ -95,35 +95,35 @@ class Assets {
    */
   private static function get_library_scripts() {
     return [
-      'gsap'         => [
+      'gsap'             => [
         'handler' => 'gsap',
         'src'     => 'gsap/gsap.min.js',
         'dep'     => ['wp-mediaelement'],
         'version' => '3.15.1',
         'arg'     => true,
       ],
-      'scroll-trigger'      => [
+      'scroll-trigger'   => [
         'handler' => 'scroll-trigger',
         'src'     => 'gsap/gsap-scroll-trigger.min.js',
         'dep'     => ['gsap'],
         'version' => '3.15.1',
         'arg'     => true,
       ],
-      'scroll-smoother'      => [
+      'scroll-smoother'  => [
         'handler' => 'scroll-smoother',
         'src'     => 'gsap/gsap-scroll-smoother.min.js',
         'dep'     => ['gsap'],
         'version' => '3.15.1',
         'arg'     => true,
       ],
-      'scroll-to-plugin'      => [
+      'scroll-to-plugin' => [
         'handler' => 'scroll-to-plugin',
         'src'     => 'gsap/gsap-scroll-to-plugin.min.js',
         'dep'     => ['gsap'],
         'version' => '3.15.1',
         'arg'     => true,
       ],
-      'split-text'      => [
+      'split-text'       => [
         'handler' => 'split-text',
         'src'     => 'gsap/gsap-split-text.min.js',
         'dep'     => ['gsap'],

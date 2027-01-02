@@ -63,7 +63,7 @@ Redux::set_section('cosmia_options', [
       'url'          => true,
       'preview_size' => 'thumbnail',
       'title'        => esc_html__('Preloader Logo', 'cosmia-essential'),
-      'default'      => ['url' => COSMIA_ESSENTIAL_IMAGE_URL . 'logos/loader.svg'],
+      'default'      => ['url' => COSMIA_ESSENTIAL_IMAGE_URL . 'logos/loader.png'],
       'subtitle'     => esc_html__('Upload a loader logo for the preloader.', 'cosmia-essential'),
       'required'     => [
         [$prefix . 'preloader', 'equals', 1],

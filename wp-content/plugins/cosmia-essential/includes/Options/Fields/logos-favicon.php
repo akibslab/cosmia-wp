@@ -6,7 +6,7 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -14,7 +14,7 @@ $prefix = 'tjn_';
 
 Redux::set_section('cosmia_options', [
   'title'  => esc_html__('Logos & Favicon', 'cosmia-essential'),
-  'id'     =>  $prefix . 'logo_favicon',
+  'id'     => $prefix . 'logo_favicon',
   'icon'   => 'el el-icon-picture',
   'fields' => [
     [

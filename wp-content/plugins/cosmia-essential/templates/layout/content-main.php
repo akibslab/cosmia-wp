@@ -6,13 +6,12 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
-
-$tjnBlogSidebar       = tjn_option('tjn_blog_sidebar_position', 'right-sidebar');
-$tjnBlogColumn = is_active_sidebar('blog-sidebar') && !('no-sidebar' == $tjnBlogSidebar) ? 8 : 12;
+$tjnBlogSidebar     = tjn_option('tjn_blog_sidebar_position', 'right-sidebar');
+$tjnBlogColumn      = is_active_sidebar('blog-sidebar') && !('no-sidebar' == $tjnBlogSidebar) ? 8 : 12;
 $tjnSidebarPosition = ('left-sidebar' == $tjnBlogSidebar) ? "flex-row-reverse" : "";
 ?>
 
@@ -52,7 +51,7 @@ $tjnSidebarPosition = ('left-sidebar' == $tjnBlogSidebar) ? "flex-row-reverse" :
         </div>
       </div>
 
-      <?php if (is_active_sidebar('blog-sidebar') && !('no-sidebar' == $tjnBlogSidebar)) : ?>
+      <?php if (is_active_sidebar('blog-sidebar') && !('no-sidebar' == $tjnBlogSidebar)): ?>
         <!-- sidebar -->
         <div class="col-lg-4">
           <aside class="tjn_sidebar <?php echo esc_attr('left-sidebar' == $tjnBlogSidebar ? 'left-sidebar' : ''); ?>">

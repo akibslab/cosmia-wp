@@ -6,7 +6,7 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -20,9 +20,9 @@ $tjnBlogCategory = tjn_option("tjn_blog_category", 1);
 if (!empty($tjnBlogAuthor || $tjnBlogDate || $tjnBlogComment || $tjnBlogCategory)):
 ?>
   <div class="tjn_post_meta entry-meta">
-    <?php if (! empty($tjnBlogAuthor)) :
+    <?php if (!empty($tjnBlogAuthor)):
       $author_id = get_the_author_meta('ID');
-      $name      = get_the_author() ? get_the_author() : get_the_author_meta('display_name', $author_id);  ?>
+      $name      = get_the_author() ? get_the_author() : get_the_author_meta('display_name', $author_id); ?>
       <div class="meta">
         <?php echo get_avatar($author_id, 40, '', esc_attr($name)); ?>
         <span>
@@ -37,7 +37,7 @@ if (!empty($tjnBlogAuthor || $tjnBlogDate || $tjnBlogComment || $tjnBlogCategory
       </div>
     <?php endif; ?>
 
-    <?php if (!empty($tjnBlogCategory) && ! empty($categories) && ! is_wp_error($categories)):  ?>
+    <?php if (!empty($tjnBlogCategory) && !empty($categories) && !is_wp_error($categories)): ?>
       <div class="meta">
         <a class="blog-category" href="<?php echo esc_url(get_category_link($categories[0]->term_id)); ?>">
           <?php echo esc_html($categories[0]->name); ?>

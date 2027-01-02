@@ -8,7 +8,7 @@
 
 namespace ThemeJunction\Cosmia\Meta_Boxes;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -20,7 +20,6 @@ class Global_Metabox {
    * @var Core
    */
   private static $instance = null;
-
 
   /**
    * Get instance.
@@ -71,7 +70,7 @@ class Global_Metabox {
           'multiple' => false,
           'options'  => tjn_get_registered_sidebars(),
           'std'      => 'none',
-          'visible' => [$prefix . 'page_sidebar_enable', '=', 1],
+          'visible'  => [$prefix . 'page_sidebar_enable', '=', 1],
         ],
         [
           'id'       => $prefix . 'page_sidebar_position',
@@ -83,14 +82,13 @@ class Global_Metabox {
             'left'  => esc_html__('Left Sidebar', 'cosmia-essential'),
           ],
           'std'      => 'right',
-          'visible' => [$prefix . 'page_sidebar_enable', '=', 1],
+          'visible'  => [$prefix . 'page_sidebar_enable', '=', 1],
         ],
       ],
     ];
 
     return apply_filters('tjn_page_sidebar_meta', $meta_boxes);
   }
-
 
   /**
    * Page Header
@@ -111,7 +109,7 @@ class Global_Metabox {
     $meta_boxes[] = [
       'id'         => $prefix . 'page_header_metabox',
       'title'      => esc_html__('Page Header Settings', 'cosmia-essential'),
-      'post_types' => ['page',], // Apply to pages
+      'post_types' => ['page'], // Apply to pages
       'context'    => 'normal',
       'priority'   => 'high',
       'fields'     => [

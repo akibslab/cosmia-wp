@@ -6,7 +6,7 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -50,7 +50,7 @@ if (!empty($tjnPageHeader)):
   } elseif (is_search()) {
     $title = esc_html__('Search Results for : ', 'cosmia-essential') . get_search_query();
   } elseif (is_404()) {
-    $title = tjn_option('tjn_error_title', esc_html__('404', 'cosmia-essential'));
+    $title            = tjn_option('tjn_error_title', esc_html__('404', 'cosmia-essential'));
     $page_header_show = 0;
   } elseif (function_exists('is_woocommerce') && is_woocommerce()) {
     $title = tjn_option('page_header_shop', esc_html__('Shop', 'cosmia-essential'));
@@ -81,7 +81,7 @@ if (!empty($tjnPageHeader)):
 
   if ((1 == $isPageHeader) && $page_header_show == 1) {
     // page image
-    $page_image_id           = get_post_meta($_id, 'tjn_page_header_bg_image', true);
+    $page_image_id            = get_post_meta($_id, 'tjn_page_header_bg_image', true);
     $tjnPagePageHeaderBgImage = wp_get_attachment_image_src($page_image_id, 'full');
 
     // page header img

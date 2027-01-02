@@ -8,7 +8,7 @@
 
 use ThemeJunction\Cosmia\Vendors\Tjn_Navwalker_Class;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -87,11 +87,11 @@ if (!function_exists('tjn_mobile_logo')) {
     // Get the mobile logo with a default fallback
     $tjnMobileLogo = tjn_option('tjn_mobile_logo', '', 'url');
 
-    if (!empty($tjnMobileLogo)) : ?>
+    if (!empty($tjnMobileLogo)): ?>
       <a class="offcanvas_logo mobile_logo" href="<?php echo esc_url(home_url('/')); ?>">
         <img src="<?php echo esc_url($tjnMobileLogo); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
       </a>
-    <?php else : ?>
+    <?php else: ?>
       <a class="offcanvas_site_title" href="<?php echo esc_url(home_url('/')); ?>" rel="home"><?php bloginfo('name'); ?></a>
     <?php endif;
   }
@@ -239,7 +239,7 @@ if (!function_exists('tjn_get_breadcrumbs')) {
 
       if (!empty($post->post_parent)) {
 
-        $parents = [];
+        $parents   = [];
         $parent_id = $post->post_parent;
 
         while ($parent_id) {
@@ -269,7 +269,7 @@ if (!function_exists('tjn_get_breadcrumbs')) {
     // SINGULAR (CPT READY)
     elseif (is_singular()) {
 
-      $post_type = get_post_type();
+      $post_type     = get_post_type();
       $post_type_obj = get_post_type_object($post_type);
 
       // CPT archive
@@ -367,7 +367,7 @@ if (!function_exists('tjn_get_breadcrumbs')) {
           __('Search Results for: %s', 'cosmia-essential'),
           get_search_query()
         ),
-        'url' => null,
+        'url'   => null,
       ];
     }
 
@@ -424,7 +424,6 @@ if (!function_exists('tjn_get_breadcrumbs')) {
   //   return $items;
   // });
 
-
   add_action('wp_head', function () {
 
     if (is_admin() || defined('RANK_MATH_VERSION') || defined('WPSEO_VERSION')) {
@@ -433,11 +432,13 @@ if (!function_exists('tjn_get_breadcrumbs')) {
 
     $items = tjn_get_breadcrumbs();
 
-    if (empty($items)) return;
+    if (empty($items)) {
+      return;
+    }
 
     $schema = [
-      '@context' => 'https://schema.org',
-      '@type'    => 'BreadcrumbList',
+      '@context'        => 'https://schema.org',
+      '@type'           => 'BreadcrumbList',
       'itemListElement' => [],
     ];
 
@@ -445,7 +446,9 @@ if (!function_exists('tjn_get_breadcrumbs')) {
 
     foreach ($items as $item) {
 
-      if (empty($item['label'])) continue;
+      if (empty($item['label'])) {
+        continue;
+      }
 
       $schema_item = [
         '@type'    => 'ListItem',
@@ -551,7 +554,7 @@ if (!function_exists('tjn_cosmia_comment')) {
 
     <li class="tjn_comment tj_wpost_comment" id="comment-<?php comment_ID(); ?>">
       <div class="tjn_comment_inner tj_wpost_comment_inner">
-        <?php if ($avatar !== false) : ?>
+        <?php if ($avatar !== false): ?>
           <div class="tjn_comment_thumb tj_wpost_comment_thumb">
             <?php echo cosmia_kses($avatar); ?>
           </div>
@@ -575,7 +578,7 @@ if (!function_exists('tjn_cosmia_comment')) {
 /**
  * TJN Copyright Text
  */
-if (! function_exists('tjn_copyright_text')) {
+if (!function_exists('tjn_copyright_text')) {
   function tjn_copyright_text() {
     $default_text = sprintf(
       '&copy; %s <a href="%s">%s</a>. %s',
@@ -622,11 +625,11 @@ if (!function_exists('tjn_kses')) {
     $allowed = wp_kses_allowed_html('post');
 
     $allowed['svg'] = [
-      'class'       => true,
-      'xmlns'       => true,
-      'viewbox'     => true,
-      'width'       => true,
-      'height'      => true,
+      'class'   => true,
+      'xmlns'   => true,
+      'viewbox' => true,
+      'width'   => true,
+      'height'  => true,
     ];
 
     $allowed['path'] = [

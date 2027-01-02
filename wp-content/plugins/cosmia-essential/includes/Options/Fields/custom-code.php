@@ -6,17 +6,17 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
 $prefix = 'tjn_';
 
 Redux::set_section('cosmia_options', [
-  'title'      => esc_html__('Custom Code', 'cosmia-essential'),
-  'id'         => $prefix . 'custom_code_section',
-  'icon'       => 'el el-cogs',
-  'fields'     => [
+  'title'  => esc_html__('Custom Code', 'cosmia-essential'),
+  'id'     => $prefix . 'custom_code_section',
+  'icon'   => 'el el-cogs',
+  'fields' => [
     [
       'id'       => $prefix . 'custom_css',
       'type'     => 'ace_editor',
@@ -43,6 +43,6 @@ Redux::set_section('cosmia_options', [
       'mode'     => 'javascript',
       'theme'    => 'chrome',
       'args'     => ['useWorker' => false], // The syntax-check helper is not bundled.
-    ]
-  ]
+    ],
+  ],
 ]);

@@ -117,8 +117,8 @@ class TJN_Admin {
   }
 
   public function feedback() {
-    if (has_action('tjn_cosmia_feedback')) {
-      do_action('tjn_cosmia_feedback');
+    if (has_action('tjn_cosmia_render_feedback')) {
+      do_action('tjn_cosmia_render_feedback');
     }
   }
 

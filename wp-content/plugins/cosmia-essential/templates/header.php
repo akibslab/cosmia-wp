@@ -6,19 +6,19 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
-$tjnHeaderTransparent  = tjn_option('tjn_header_transparent', 0);
-$tjnHeaderSticky       = tjn_option("tjn_header_sticky", 0);
+$tjnHeaderTransparent = tjn_option('tjn_header_transparent', 0);
+$tjnHeaderSticky      = tjn_option("tjn_header_sticky", 0);
 
-$tjnHeaderButton       = tjn_option("tjn_header_button", 0);
-$tjnHeaderButtonText   = tjn_option("tjn_header_button_text", esc_html__("Get Started", 'cosmia-essential'));
-$tjnHeaderButtonLink   = tjn_option("tjn_header_button_link", "#");
+$tjnHeaderButton     = tjn_option("tjn_header_button", 0);
+$tjnHeaderButtonText = tjn_option("tjn_header_button_text", esc_html__("Get Started", 'cosmia-essential'));
+$tjnHeaderButtonLink = tjn_option("tjn_header_button_link", "#");
 
 $isTransparentHeader = $tjnHeaderTransparent ? 'header-absolute' : '';
-$isStickyHeader = $tjnHeaderSticky ? 'header-sticky' : '';
+$isStickyHeader      = $tjnHeaderSticky ? 'header-sticky' : '';
 ?>
 
 <header class="tjn-default-header tjnDefaultHeader <?php echo esc_attr($isTransparentHeader . " " . $isStickyHeader); ?>">
@@ -34,7 +34,7 @@ $isStickyHeader = $tjnHeaderSticky ? 'header-sticky' : '';
             <?php tjn_header_menu(); ?>
           </nav>
 
-          <?php if (!empty($tjnHeaderButton)) : ?>
+          <?php if (!empty($tjnHeaderButton)): ?>
             <!-- right info -->
             <div class="header-action-box tjn_header_right d-none d-md-inline-flex">
               <!-- button -->
@@ -90,7 +90,7 @@ $isStickyHeader = $tjnHeaderSticky ? 'header-sticky' : '';
       <div class="tjn_default_offcanvas_menu tjnMobileMenu d-lg-none"></div>
     </div>
 
-    <?php if (!empty($tjnHeaderButton)) : ?>
+    <?php if (!empty($tjnHeaderButton)): ?>
       <!-- button -->
       <a href="<?php echo esc_url($tjnHeaderButtonLink) ?>" class="offcanvas_button tj-btn tj-btn-primary d-md-none">
         <span class="btn-text"><span><?php echo esc_html($tjnHeaderButtonText); ?></span></span>

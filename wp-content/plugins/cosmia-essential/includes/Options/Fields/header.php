@@ -6,7 +6,7 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -16,7 +16,7 @@ Redux::set_section('cosmia_options', [
   'title'  => esc_html__('Header', 'cosmia-essential'),
   'id'     => $prefix . 'header_section',
   'icon'   => 'el el-icon-website',
-  'desc'    => wp_kses_post('<span class="tjn-alert warning">This feature is supported only with the default header and is not compatible with Elementor Header templates.</span>'),
+  'desc'   => wp_kses_post('<span class="tjn-alert warning">This feature is supported only with the default header and is not compatible with Elementor Header templates.</span>'),
   'fields' => [
     [
       'id'       => $prefix . 'header_transparent',

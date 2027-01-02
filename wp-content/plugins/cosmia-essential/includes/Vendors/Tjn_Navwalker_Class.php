@@ -114,7 +114,7 @@ if (!class_exists('Tjn_Navwalker_Class')) {
       // Initialize some holder variables to store specially handled item
       // wrappers and icons.
       $linkmod_classes = [];
-      $icon_classes = [];
+      $icon_classes    = [];
 
       /**
        * Get an updated $classes array without linkmod or icon classes.
@@ -185,15 +185,15 @@ if (!class_exists('Tjn_Navwalker_Class')) {
       }
 
       $atts['target'] = !empty($item->target) ? $item->target : '';
-      $atts['rel'] = !empty($item->xfn) ? $item->xfn : '';
+      $atts['rel']    = !empty($item->xfn) ? $item->xfn : '';
       // If item has_children add atts to <a>.
       if (isset($args->has_children) && $args->has_children && 0 === $depth && $args->depth > 1) {
-        $atts['href'] = '#';
-        $atts['data-toggle'] = 'dropdown';
+        $atts['href']          = '#';
+        $atts['data-toggle']   = 'dropdown';
         $atts['aria-haspopup'] = 'true';
         $atts['aria-expanded'] = 'false';
-        $atts['class'] = 'dropdown-toggle nav-links';
-        $atts['id'] = 'menu-item-dropdown-' . $item->ID;
+        $atts['class']         = 'dropdown-toggle nav-links';
+        $atts['id']            = 'menu-item-dropdown-' . $item->ID;
       } else {
         $atts['href'] = !empty($item->url) ? $item->url : '#';
         // Items in dropdowns use .dropdown-item instead of .nav-link.
@@ -269,7 +269,7 @@ if (!class_exists('Tjn_Navwalker_Class')) {
        * If the .sr-only class was set apply to the nav items text only.
        */
       if (in_array('sr-only', $linkmod_classes, true)) {
-        $title = self::wrap_for_screen_reader($title);
+        $title         = self::wrap_for_screen_reader($title);
         $keys_to_unset = array_keys($linkmod_classes, 'sr-only');
         foreach ($keys_to_unset as $k) {
           unset($linkmod_classes[$k]);
@@ -345,11 +345,11 @@ if (!class_exists('Tjn_Navwalker_Class')) {
       if (current_user_can('edit_theme_options')) {
 
         /* Get Arguments. */
-        $container = $args['container'];
-        $container_id = $args['container_id'];
+        $container       = $args['container'];
+        $container_id    = $args['container_id'];
         $container_class = $args['container_class'];
-        $menu_class = $args['menu_class'];
-        $menu_id = $args['menu_id'];
+        $menu_class      = $args['menu_class'];
+        $menu_id         = $args['menu_id'];
 
         // initialize var to store fallback html.
         $fallback_output = '';

@@ -1021,7 +1021,7 @@ body:not(.elementor-editor-active) .tjn-animation-text_reveal .char {
   inset-inline-end: 0;
   bottom: 0;
   z-index: 1000;
-  background-color: var(--tj-color-common-white);
+  background-color: var(--tj-color-theme-bg-body);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1038,7 +1038,7 @@ body:not(.elementor-editor-active) .tjn-animation-text_reveal .char {
 }
 .preloader .loading {
   border: 1px solid transparent;
-  border-color: transparent var(--tj-color-theme-secondary) transparent var(--tj-color-theme-secondary);
+  border-color: transparent var(--tj-color-theme-primary) transparent var(--tj-color-theme-primary);
   animation: rotate-loading 1.5s linear 0s infinite normal;
   transform-origin: 50% 50%;
   transition: all 0.5s ease-in-out;
@@ -1093,7 +1093,7 @@ START: Cursor CSS
   width: 6px;
   height: 6px;
   z-index: 100;
-  background-color: var(--tj-color-theme-secondary);
+  background-color: var(--tj-color-theme-primary);
   transition: width 0.3s ease-in-out, height 0.3s ease-in-out, margin 0.3s ease-in-out, opacity 0.3s ease-in-out;
 }
 .mouse-cursor.cursor-inner.cursor-hover {
@@ -1101,15 +1101,14 @@ START: Cursor CSS
   margin-top: -40px;
   width: 80px;
   height: 80px;
-  background-color: var(--tj-color-theme-secondary);
-  opacity: 0.3;
+  background-color: color-mix(in srgb, var(--tj-color-theme-primary) 30%, transparent);
 }
 .mouse-cursor.cursor-outer {
   margin-left: -15px;
   margin-top: -15px;
   width: 30px;
   height: 30px;
-  border: 2px solid var(--tj-color-theme-secondary);
+  border: 2px solid var(--tj-color-theme-primary);
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   z-index: 100;
@@ -1148,21 +1147,20 @@ START: Back to top CSS
   top: 0;
   width: 100%;
   height: 100%;
-  border: 2px solid var(--tj-color-theme-secondary);
-  opacity: 0.3;
+  border: 2px solid color-mix(in srgb, var(--tj-color-theme-primary) 30%, transparent);
   border-radius: 50%;
   z-index: -1;
 }
 .tjn_back-to-top::after {
   position: absolute;
-  content: "\e953";
+  content: "\e909";
   font-family: var(--tj-ff-icons);
   font-size: 20px;
   line-height: 1;
-  color: var(--tj-color-theme-secondary);
+  color: var(--tj-color-theme-primary);
   inset-inline-start: 50%;
   top: 50%;
-  transform: translate(-50%, -50%) rotate(-90deg);
+  transform: translate(-50%, -50%);
 }
 .tjn_back-to-top.active-progress {
   opacity: 1;
@@ -1180,7 +1178,7 @@ START: Back to top CSS
   fill: none;
 }
 .tjn_back-to-top svg.progress-circle path {
-  stroke: var(--tj-color-theme-secondary);
+  stroke: var(--tj-color-theme-primary);
   stroke-width: 4;
   box-sizing: border-box;
   -webkit-transition: all 200ms linear;

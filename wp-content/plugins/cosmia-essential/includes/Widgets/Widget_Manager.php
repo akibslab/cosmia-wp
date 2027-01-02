@@ -8,7 +8,7 @@
 
 namespace ThemeJunction\Cosmia\Widgets;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -38,7 +38,6 @@ class Widget_Manager {
   private function __construct() {
     add_action('widgets_init', [$this, 'register_widgets']);
   }
-
 
   /**
    * Register Widgets
