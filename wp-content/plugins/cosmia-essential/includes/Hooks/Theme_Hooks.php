@@ -48,8 +48,6 @@ class Theme_Hooks {
 
     add_action('wp_footer', [$this, 'render_back_to_top']);
 
-    add_action('wp_footer', [$this, 'render_custom_cursor']);
-
     add_action('tjn_cosmia_render_breadcrumbs', [$this, 'render_breadcrumbs']);
 
     add_action('tjn_cosmia_render_header', [$this, 'render_header']);
@@ -153,22 +151,7 @@ class Theme_Hooks {
       </svg>
     </div>
     <!-- end: Back To Top -->
-    <?php
-  }
-
-  /**
-   * Custom Cursor
-   */
-  public function render_custom_cursor() {
-
-    $tjnCustomCursor = tjn_option('tjn_custom_cursor', 0);
-
-    if (!empty($tjnCustomCursor)): ?>
-      <!-- Magic Cursor -->
-      <div class="mouse-cursor cursor-outer"></div>
-      <div class="mouse-cursor cursor-inner"></div>
-      <!-- Magic Cursor -->
-    <?php endif;
+  <?php
   }
 
   /**

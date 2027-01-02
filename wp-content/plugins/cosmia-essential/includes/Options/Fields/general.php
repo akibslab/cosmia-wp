@@ -68,15 +68,6 @@ Redux::set_section('cosmia_options', [
       'required'     => [
         [$prefix . 'preloader', 'equals', 1],
       ],
-    ],
-    [
-      'id'       => $prefix . 'custom_cursor',
-      'type'     => 'switch',
-      'title'    => esc_html__('Custom Cursor', 'cosmia-essential'),
-      'subtitle' => esc_html__('Enable the site custom cursor', 'cosmia-essential'),
-      'default'  => '0',
-      'on'       => esc_html__('Yes', 'cosmia-essential'),
-      'off'      => esc_html__('No', 'cosmia-essential'),
-    ],
+    ]
   ],
 ]);
