@@ -58,8 +58,8 @@ do_action('tjn_before_main_content'); // Before Main Content
               if (!empty($tjnBlogPostNavigation)) {
                 // post navigation
                 if (get_previous_post_link() || get_next_post_link()) {
-                  if (has_action('tjn_cosmia_post_navigation')) {
-                    do_action('tjn_cosmia_post_navigation');
+                  if (has_action('tjn_cosmia_render_post_navigation')) {
+                    do_action('tjn_cosmia_render_post_navigation');
                   }
                 }
               }

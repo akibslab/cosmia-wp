@@ -66,7 +66,7 @@ if (!function_exists('tjn_custom_styling')) {
     $commonWhiteColor = !empty(tjn_option('tjn_common_white_color')) ? tjn_option('tjn_common_white_color') : '#ffffff';
     $darkBgColor = !empty(tjn_option('tjn_dark_bg_color')) ? tjn_option('tjn_dark_bg_color') : '#241c1b';
     $lightBgColor = !empty(tjn_option('tjn_light_bg_color')) ? tjn_option('tjn_light_bg_color') : '#eee9e1';
-    $darkBorderColor = !empty(tjn_option('tjn_dark_border_color')) ? tjn_option('tjn_dark_border_color') : '#211a18';
+    $darkBorderColor = !empty(tjn_option('tjn_dark_border_color')) ? tjn_option('tjn_dark_border_color') : '#ccc8c2';
     $lightBorderColor = !empty(tjn_option('tjn_light_border_color')) ? tjn_option('tjn_light_border_color') : '#4a403d';
 
     $tjnStyling = "

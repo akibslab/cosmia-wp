@@ -389,6 +389,7 @@ label {
 }
 input[type="checkbox"],
 input[type="radio"] {
+	flex-shrink: 0;
 	-webkit-appearance: none;
 	-moz-appearance: none;
 	appearance: none;
@@ -441,7 +442,7 @@ input[type="checkbox"]::before {
 	color: var(--tj-color-light-1);
 	font-weight: normal;
 	font-size: 12px !important;
-	font-family: var(--tj-ff-icon);
+	font-family: var(--tj-ff-icons);
 	height: 100%;
 	width: 100%;
 	opacity: 0;

@@ -28,10 +28,10 @@ function tjn_rearrange_comment_form($fields) {
   unset($fields['url']);
   unset($fields['cookies']);
 
+  $fields['comment'] = $comment;
   $fields['author']  = $author;
   $fields['email']   = $email;
   $fields['url']     = $url;
-  $fields['comment'] = $comment;
   $fields['cookies'] = $cookies;
 
   return $fields;

@@ -549,26 +549,24 @@ if (!function_exists('tjn_cosmia_comment')) {
     $avatar             = get_avatar($comment, 120, null, null, ['class' => []]);
     ?>
 
-    <li class="tjn_comment" id="comment-<?php comment_ID(); ?>">
-      <div class="comment_header">
+    <li class="tjn_comment tj_wpost_comment" id="comment-<?php comment_ID(); ?>">
+      <div class="tjn_comment_inner tj_wpost_comment_inner">
         <?php if ($avatar !== false) : ?>
-          <div class="comment_avatar">
+          <div class="tjn_comment_thumb tj_wpost_comment_thumb">
             <?php echo cosmia_kses($avatar); ?>
           </div>
         <?php endif; ?>
 
-        <div class="comment_author">
-          <h5 class="author_name">
-            <?php echo get_comment_author_link(); ?>
-          </h5>
-          <span class="date"><?php comment_time(get_option('date_format')); ?></span>
+        <div class="tjn_comment_content tj_wpost_comment_content">
+          <div class="tjn_comment_author tj_wpost_comment_author">
+            <h6 class="name"><?php echo get_comment_author_link(); ?></h6>
+            <span class="date"><?php comment_time(get_option('date_format')); ?></span>
+          </div>
+          <div class="tjn_comment_text tj_wpost_comment_text"><?php comment_text(); ?></div>
+          <div class="tjn_comment_reply tj_wpost_comment_reply">
+            <?php comment_reply_link(array_merge($args, ['depth' => $depth, 'max_depth' => $args['max_depth']])); ?>
+          </div>
         </div>
-
-        <?php comment_reply_link(array_merge($args, ['depth' => $depth, 'max_depth' => $args['max_depth']])); ?>
-      </div>
-
-      <div class="comment_text">
-        <?php comment_text(); ?>
       </div>
   <?php
   }

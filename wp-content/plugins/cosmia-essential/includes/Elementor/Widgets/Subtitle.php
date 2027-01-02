@@ -54,7 +54,7 @@ class Subtitle extends Widget_Base {
 
   // Widget keyword
   public function get_keywords() {
-    return ['subtitle', 'subheading', 'heading', 'title', 'tjn', 'tjn addons', 'cosmia', 'cosmia-essential'];
+    return ['subtitle', 'subheading', 'heading', 'title', 'tjn', 'tjn addons', 'cosmia-essential', 'cosmia-essential'];
   }
 
   // Widget help url

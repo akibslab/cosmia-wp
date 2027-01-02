@@ -56,7 +56,7 @@ class Button extends Widget_Base {
 
   // Widget keyword
   public function get_keywords() {
-    return ['button', 'btn', 'cta', 'tjn-button', 'tjn', 'tjn addons', 'cosmia', 'cosmia-essential'];
+    return ['button', 'btn', 'cta', 'tjn-button', 'tjn', 'tjn addons', 'cosmia-essential', 'cosmia-essential'];
   }
 
   // Widget help url

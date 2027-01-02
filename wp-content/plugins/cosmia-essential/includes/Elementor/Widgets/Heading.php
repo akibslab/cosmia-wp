@@ -55,7 +55,7 @@ class Heading extends Widget_Base {
 
   // Widget keyword
   public function get_keywords() {
-    return ['heading', 'Title', 'tjn', 'tjn addons', 'cosmia', 'cosmia-essential'];
+    return ['heading', 'Title', 'tjn', 'tjn addons', 'cosmia-essential', 'cosmia-essential'];
   }
 
   // Widget help url

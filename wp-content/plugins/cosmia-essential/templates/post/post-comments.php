@@ -15,9 +15,11 @@ if (! defined('ABSPATH')) {
   <?php if (get_comments_number() >= 1) : ?>
     <div class="tjn_comments_wrap">
       <?php
-      $comment_no   = number_format_i18n(get_comments_number());
-      $comment_text = (!empty($comment_no) and ($comment_no > 1)) ? esc_html__('Comments ', 'cosmia') : esc_html__('Comment ', 'cosmia');
-      $comment_no   = (!empty($comment_no) and ($comment_no > 0)) ? '<h3 class="comment_title">' . esc_html($comment_text . '(' . $comment_no . ')') . '</h3>' : ' ';
+      $comment_count = (int) get_comments_number();
+      $comment_no    = ($comment_count > 0) ? zeroise($comment_count, 2) : '0';
+
+      $comment_text = (!empty($comment_no) and ($comment_no > 1)) ? esc_html__('Comments ', 'cosmia-essential') : esc_html__('Comment ', 'cosmia-essential');
+      $comment_no   = (!empty($comment_no) and ($comment_no > 0)) ? '<h3 class="comment_title">' . esc_html($comment_no . ' ' . $comment_text) . '</h3>' : ' ';
       print sprintf("%s", $comment_no);
       ?>
 
@@ -38,13 +40,13 @@ if (! defined('ABSPATH')) {
     <!-- comment pagination -->
     <div class="tjn-comment__pagination">
       <nav id="comment-nav-below" class="comment__navigation" role="navigation">
-        <h1 class="screen-reader-text"><?php esc_html_e('Comment navigation', 'cosmia'); ?></h1>
+        <h1 class="screen-reader-text"><?php esc_html_e('Comment navigation', 'cosmia-essential'); ?></h1>
         <div class="row">
           <div class="col-md-6">
-            <div class="nav-previous "><?php previous_comments_link(esc_html__('&larr; Older ', 'cosmia')); ?></div>
+            <div class="nav-previous "><?php previous_comments_link(esc_html__('&larr; Older ', 'cosmia-essential')); ?></div>
           </div>
           <div class="col-md-6">
-            <div class="nav-next "><?php next_comments_link(esc_html__('Newer &rarr;', 'cosmia')); ?></div>
+            <div class="nav-next "><?php next_comments_link(esc_html__('Newer &rarr;', 'cosmia-essential')); ?></div>
           </div>
         </div>
         <div class="clearfix"></div>
@@ -68,9 +70,9 @@ if (! defined('ABSPATH')) {
   $aria_req = ($req ? " aria-required='true'" : '');
 
   $fields = [
-    'author' => '<div class="row"><div class="col-md-6"><input class="tjn_form_control" placeholder="' . esc_attr__('Enter Name', 'cosmia') . '" id="author" name="author" type="text" value="' . esc_attr($commenter['comment_author']) . '" size="30"' . $aria_req . ' /></div>',
-    'email'  => '<div class="col-md-6"><input class="tjn_form_control" placeholder="' . esc_attr__('Enter Email', 'cosmia') . '" id="email" name="email" type="email" value="' . esc_attr($commenter['comment_author_email']) . '" size="30"' . $aria_req . ' /></div>',
-    'url'    => '<div class="col-md-12"><input class="tjn_form_control" placeholder="' . esc_attr__('Enter Website', 'cosmia') . '" id="url" name="url" type="url" value="' . esc_attr($commenter['comment_author_url']) . '" size="30" /></div></div>',
+    'author' => '<div class="row"><div class="col-lg-4"><div class="form-input"><label for="name">' . esc_html__('Full name', '') . ' <span class="required">*</span></label><input class="tjn_form_control" id="author" name="author" type="text" value="' . esc_attr($commenter['comment_author']) . '" size="30"' . $aria_req . ' /></div></div>',
+    'email'  => '<div class="col-lg-4"><div class="form-input"><label for="email">' . esc_html__('Enter email', '') . ' <span class="required">*</span></label><input class="tjn_form_control" id="email" name="email" type="email" value="' . esc_attr($commenter['comment_author_email']) . '" size="30"' . $aria_req . ' /></div></div>',
+    'url'    => '<div class="col-lg-4"><div class="form-input"> <label for="website">' . esc_html__('Website', '') . ' <span class="optional">' . esc_html__('(Optional)', '') . '</span></label><input class="tjn_form_control" id="url" name="url" type="url" value="' . esc_attr($commenter['comment_author_url']) . '" size="30" /></div></div></div>',
   ];
 
   if (is_user_logged_in()) {
@@ -79,24 +81,29 @@ if (! defined('ABSPATH')) {
     $cl = '';
   }
   $defaults = [
-    'fields'        => $fields,
     'comment_field' => '
-          <div class="row">
+          <div class="row cg-20">
               <div class="col-12 ' . $cl . '">
-                <textarea class="tjn_form_control msg-box" placeholder="' . esc_attr__('Type Your Comments', 'cosmia') . '" id="comment" name="comment" cols="45" rows="8" aria-required="true"></textarea>
+                <div class="form-input">
+                  <label for="comment">' . esc_html__('Write your comment', 'cosmia-essential') . ' <span class="required">*</span></label>
+                  <textarea class="tjn_form_control msg-box" id="comment" name="comment" cols="45" rows="8" aria-required="true"></textarea>
+                </div>
               </div>
               <div class="clearfix"></div>
           </div>',
+    'fields'        => $fields,
 
     'id_form'       => 'tjnCommentForm',
-    'class_form'         => 'tjn_comment_form',
+    'class_form'         => 'tjn_comment_form tj_wpost_comment_form',
+    'title_reply'        => esc_html__('Leave a Comment', 'cosmia-essential'),
+    'title_reply_to'     => esc_html__('Leave a Reply to %s', 'cosmia-essential'),
     'id_submit'       => 'submit',
-    'class_submit'     => 'submit tjn-btn-primary',
-    'label_submit'     => esc_html__('Submit Now', 'cosmia'),
-    'submit_field' =>  '<div class="form-submit default-details__cmtbtn">%1$s %2$s</div>',
+    'class_submit'     => 'submit tj-btn tj-btn-dark',
+    'label_submit'     => esc_html__('Submit Now', 'cosmia-essential'),
+    'submit_field' =>  '<div class="form-submit default-details__cmtbtn comments-btn">%1$s %2$s</div>',
     'submit_button' => '<button name="%1$s" type="submit" id="%2$s" class="%3$s" >
-            <span class="btn_text"><span>%4$s</span></span>
-            <span class="btn_icon"><i class="tjni-arrow-right"></i></span>
+            <span class="btn-text"><span>%4$s</span></span>
+            <span class="btn-icon"><i class="tji-arrow-right"></i></span>
           </button>',
     'format'        => 'xhtml',
   ];

@@ -82,8 +82,8 @@
 		&:focus,
 		&:hover {
 			color: var(--tj-color-light-1);
-			background-color: var(--tj-color-theme-secondary);
-			border-color: var(--tj-color-theme-secondary);
+			background-color: var(--tj-color-theme-primary);
+			border-color: var(--tj-color-theme-primary);
 		}
 	}
 	&-light {
@@ -95,8 +95,8 @@
 		&:focus,
 		&:hover {
 			color: var(--tj-color-light-1);
-			background-color: var(--tj-color-theme-secondary);
-			border-color: var(--tj-color-theme-secondary);
+			background-color: var(--tj-color-theme-primary);
+			border-color: var(--tj-color-theme-primary);
 		}
 	}
 	&.small {

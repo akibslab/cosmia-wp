@@ -84,9 +84,9 @@ class Theme_Hooks {
 
     add_action('tjn_cosmia_render_post_tags_share', [$this, 'render_post_tags_share']);
 
-    add_action('tjn_cosmia_post_navigation', [$this, 'tjn_post_navigation']);
+    add_action('tjn_cosmia_render_post_navigation', [$this, 'render_post_navigation']);
 
-    add_action('tjn_cosmia_post_comments', [$this, 'tjn_post_comments']);
+    add_action('tjn_cosmia_render_post_comments', [$this, 'render_post_comments']);
 
     add_action('tjn_cosmia_brand_logo', [$this, 'tjn_brand_logo']);
 
@@ -326,14 +326,14 @@ class Theme_Hooks {
   /**
    * Render post navigation
    */
-  public static function tjn_post_navigation() {
+  public static function render_post_navigation() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'post/post-navigation.php';
   }
 
   /**
    * Render post comments
    */
-  public static function tjn_post_comments() {
+  public static function render_post_comments() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'post/post-comments.php';
   }
 

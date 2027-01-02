@@ -28,8 +28,8 @@ if (post_password_required()) {
 
 if (have_comments() || comments_open()) :
 
-  if (has_action('tjn_cosmia_post_comments')) {
-    do_action('tjn_cosmia_post_comments');
+  if (has_action('tjn_cosmia_render_post_comments')) {
+    do_action('tjn_cosmia_render_post_comments');
   } else {
 ?>
     <div id="comments" class="tjn_comments_container">

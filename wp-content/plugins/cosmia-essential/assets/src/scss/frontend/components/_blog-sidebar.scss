@@ -62,9 +62,9 @@ START: Sidebar CSS
 					content: "";
 					position: absolute;
 					inset-inline-start: 0;
-					bottom: 2px;
+					top: 2px;
 					border-inline-start: 3px solid var(--tj-color-theme-primary);
-					height: 14px;
+					height: 15px;
 				}
 			}
 
