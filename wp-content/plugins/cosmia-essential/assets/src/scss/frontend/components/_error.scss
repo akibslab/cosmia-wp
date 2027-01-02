@@ -1,0 +1,43 @@
+@use "../utilities" as *;
+
+// error CSS
+.tj {
+	&-error {
+		&-page {
+			border-top: 1px dashed var(--tj-color-border-1);
+		}
+
+		&-content {
+			max-width: 610px;
+			width: 100%;
+			margin-left: auto;
+			margin-right: auto;
+
+			.error {
+				&_img {
+					margin-bottom: 40px;
+				}
+				&_title {
+					margin: 0;
+				}
+				&_desc {
+					margin-top: 15px;
+				}
+				&_btn {
+					margin-top: 30px;
+				}
+			}
+
+			@media #{$sm, $xs} {
+				.error {
+					&_img {
+						margin-bottom: 20px;
+					}
+					&_btn {
+						margin-top: 20px;
+					}
+				}
+			}
+		}
+	}
+}

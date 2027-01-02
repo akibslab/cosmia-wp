@@ -285,7 +285,13 @@ START: Blog Standard CSS
 	&_post_details_content,
 	&-page__container {
 		a:not(.meta a, .author_name a, .comment-reply-link) {
-			color: var(--tj-color-theme-secondary);
+			font-weight: inherit;
+			text-decoration: underline;
+			color: var(--tj-color-text-body);
+
+			&:hover {
+				color: var(--tj-color-theme-primary);
+			}
 		}
 
 		p {
@@ -702,6 +708,14 @@ START: Blog Standard CSS
 		color: var(--tj-color-heading-primary);
 		text-transform: capitalize;
 		margin-bottom: 18px;
+
+		a {
+			color: var(--tj-color-theme-secondary);
+
+			&:hover {
+				color: var(--tj-color-theme-primary);
+			}
+		}
 	}
 	p.comment-notes,
 	p.logged-in-as {
@@ -713,6 +727,15 @@ START: Blog Standard CSS
 
 		.required {
 			color: var(--tj-color-theme-secondary);
+		}
+
+		a {
+			text-decoration: underline;
+			color: var(--tj-color-heading-primary);
+
+			&:hover {
+				color: var(--tj-color-theme-primary);
+			}
 		}
 	}
 

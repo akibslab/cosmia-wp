@@ -62,9 +62,9 @@ class Theme_Hooks {
 
     add_action('tjn_cosmia_render_single', [$this, 'render_single']);
 
-    add_action('tjn_cosmia_render_page', [$this, 'tjn_render_page']);
+    add_action('tjn_cosmia_render_page', [$this, 'render_page']);
 
-    add_action('tjn_cosmia_render_404', [$this, 'tjn_render_404']);
+    add_action('tjn_cosmia_render_404', [$this, 'render_404']);
 
     add_action('tjn_cosmia_render_page_header', [$this, 'render_page_header']);
 
@@ -76,7 +76,7 @@ class Theme_Hooks {
 
     add_action('tjn_cosmia_render_post_content_page', [$this, 'render_post_content_page']);
 
-    add_action('tjn_cosmia_search_form', [$this, 'tjn_search_form']);
+    add_action('tjn_cosmia_render_search_form', [$this, 'render_search_form']);
 
     add_action('tjn_cosmia_render_post_meta', [$this, 'render_post_meta']);
 
@@ -249,14 +249,14 @@ class Theme_Hooks {
   /**
    * Render page
    */
-  public static function tjn_render_page() {
+  public static function render_page() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'page.php';
   }
 
   /**
    * Render 404
    */
-  public static function tjn_render_404() {
+  public static function render_404() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . '404.php';
   }
 
@@ -298,7 +298,7 @@ class Theme_Hooks {
   /**
    * Render search form
    */
-  public static function tjn_search_form() {
+  public static function render_search_form() {
     require COSMIA_ESSENTIAL_TEMPLATES_PATH . 'searchform.php';
   }
 

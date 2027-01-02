@@ -6,7 +6,7 @@
  * @package Cosmia_Essential
  */
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
@@ -16,17 +16,17 @@ Redux::set_section('cosmia_options', [
   'title'  => esc_html__('General', 'cosmia-essential'),
   'id'     => 'general',
   'icon'   => 'el el-cog',
-  'fields'     => [
+  'fields' => [
     [
       'id'       => $prefix . 'site_width',
       'type'     => 'button_set',
       'title'    => esc_html__('Site Container Width', 'cosmia-essential'),
       'subtitle' => esc_html__('Select website container width.', 'cosmia-essential'),
-      'options' => [
+      'options'  => [
         '1170px' => '1140px',
         '1350px' => '1320px',
         '1470px' => '1440px',
-        '100%' => esc_html__('Full Width', 'cosmia-essential'),
+        '100%'   => esc_html__('Full Width', 'cosmia-essential'),
       ],
       'default'  => '1350px',
     ],
@@ -65,7 +65,7 @@ Redux::set_section('cosmia_options', [
       'title'        => esc_html__('Preloader Logo', 'cosmia-essential'),
       'default'      => ['url' => COSMIA_ESSENTIAL_IMAGE_URL . 'logos/loader.svg'],
       'subtitle'     => esc_html__('Upload a loader logo for the preloader.', 'cosmia-essential'),
-      'required' => [
+      'required'     => [
         [$prefix . 'preloader', 'equals', 1],
       ],
     ],

@@ -12,8 +12,8 @@ if (! defined('ABSPATH')) {
   exit; // Exit if accessed directly.
 }
 
-if (has_action('tjn_cosmia_search_form')) {
-  do_action('tjn_cosmia_search_form');
+if (has_action('tjn_cosmia_render_search_form')) {
+  do_action('tjn_cosmia_render_search_form');
 } else {
   $unique_id = esc_attr(uniqid('search-'));
 ?>
